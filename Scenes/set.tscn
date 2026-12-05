@@ -43,3 +43,16 @@ offset_left = 2.0
 offset_top = 119.0
 offset_right = 42.0
 offset_bottom = 142.0
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=289309613]
+layer = 17
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=277736902]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.22745098)

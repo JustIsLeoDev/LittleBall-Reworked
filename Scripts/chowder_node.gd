@@ -1,3 +1,4 @@
+
 extends Node2D
 
 @export var pattern_texture: Texture2D
@@ -22,21 +23,13 @@ func create_shader_material() -> void:
 	var shader: Shader = Shader.new()
 
 	shader.code = """
-	shader_type canvas_item;
+shader_type canvas_item;
 
-	uniform sampler2D pattern : source_color, repeat_enable;
-	uniform float pattern_scale = 32.0;
+uniform sampler2D pattern : source_color, repeat_enable;
 
-	varying vec2 world_pos;
-
-	void vertex() {
-		world_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
-	}
-
-	void fragment() {
-		vec2 uv = world_pos / pattern_scale;
-		COLOR = texture(pattern, uv);
-	}
+void fragment() {
+	COLOR = texture(pattern, UV);
+}
 	"""
 
 	shader_material = ShaderMaterial.new()
@@ -48,11 +41,6 @@ func create_shader_material() -> void:
 			pattern_texture
 		)
 
-	shader_material.set_shader_parameter(
-		"pattern_scale",
-		pattern_scale
-	)
-
 
 func generate_visuals() -> void:
 	for child: Node in get_children_recursive(self):
@@ -60,8 +48,8 @@ func generate_visuals() -> void:
 			create_visual_for_shape(child)
 
 
-func get_children_recursive(node: Node) -> Array:
-	var result: Array = []
+func get_children_recursive(node: Node) -> Array[Node]:
+	var result: Array[Node] = []
 
 	for child: Node in node.get_children():
 		result.append(child)
@@ -98,10 +86,15 @@ func setup_visual(
 	polygon.material = shader_material
 	polygon.z_index = -1
 
+	# Calcular UV utilizando coordenadas globales.
 	var uvs: PackedVector2Array = PackedVector2Array()
 
 	for point: Vector2 in polygon.polygon:
-		uvs.append(point)
+		var global_point: Vector2 = collision.to_global(point)
+
+		uvs.append(
+			global_point / maxf(pattern_scale, 0.001)
+		)
 
 	polygon.uv = uvs
 
@@ -121,8 +114,6 @@ func create_rectangle(
 		Vector2( half.x,  half.y),
 		Vector2(-half.x,  half.y)
 	])
-
-	polygon.transform = collision.global_transform
 
 	add_child(polygon)
 	setup_visual(polygon, collision)
@@ -146,7 +137,6 @@ func create_circle(
 		)
 
 	polygon.polygon = points
-	polygon.transform = collision.global_transform
 
 	add_child(polygon)
 	setup_visual(polygon, collision)
@@ -187,7 +177,6 @@ func create_capsule(
 		)
 
 	polygon.polygon = points
-	polygon.transform = collision.global_transform
 
 	add_child(polygon)
 	setup_visual(polygon, collision)
@@ -201,7 +190,6 @@ func create_convex_polygon(
 	var polygon: Polygon2D = Polygon2D.new()
 
 	polygon.polygon = shape.points
-	polygon.transform = collision.global_transform
 
 	add_child(polygon)
 	setup_visual(polygon, collision)

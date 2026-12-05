@@ -8,6 +8,9 @@ oversampling = 9
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
 resource_name = "LowPassFilter"
 
+[sub_resource type="AudioEffectPitchShift" id="AudioEffectPitchShift_myu08"]
+resource_name = "PitchShift"
+
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_wng2b"]
 resource_name = "Reverb"
 room_size = 0.35
@@ -16,6 +19,7 @@ wet = 0.15
 
 [resource]
 bus/0/volume_db = -3.540503
+bus/0/send = &"Radio"
 bus/1/name = &"Drug"
 bus/1/solo = false
 bus/1/mute = false
@@ -32,8 +36,10 @@ bus/2/volume_db = 6.0199986
 bus/2/send = &"Drug"
 bus/2/effect/0/effect = SubResource("AudioEffectLowPassFilter_j3pel")
 bus/2/effect/0/enabled = true
-bus/2/effect/1/effect = SubResource("AudioEffectReverb_wng2b")
-bus/2/effect/1/enabled = false
+bus/2/effect/1/effect = SubResource("AudioEffectPitchShift_myu08")
+bus/2/effect/1/enabled = true
+bus/2/effect/2/effect = SubResource("AudioEffectReverb_wng2b")
+bus/2/effect/2/enabled = false
 bus/3/name = &"SFX"
 bus/3/solo = false
 bus/3/mute = false

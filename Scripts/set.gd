@@ -29,6 +29,7 @@ const DEFAULT_VOLUME: float = 100.0
 
 
 func _ready() -> void:
+	#bucle_fullscreen()
 	#get_tree().debug_collisions_hint = true
 
 	previous_global_pause = Global.pause
@@ -134,8 +135,8 @@ func set_window_mode() -> void:
 		var screen_size: Vector2i = DisplayServer.screen_get_size()
 		var window_size: Vector2i = Vector2i(640, 480)
 
-		var position_x: int = (screen_size.x - window_size.x) / 2
-		var position_y: int = (screen_size.y - window_size.y) / 2
+		var position_x: int = floori(float(screen_size.x - window_size.x) / 2.0)
+		var position_y: int = floori(float(screen_size.y - window_size.y) / 2.0)
 
 		DisplayServer.window_set_position(Vector2i(position_x, position_y))
 
@@ -362,6 +363,8 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.is_action_released("F4"):
+		if Global.can_f4 == false:
+			return
 		fullscreen = not fullscreen
 		set_window_mode()
 		save_window_mode()
@@ -499,3 +502,13 @@ func _process(delta: float) -> void:
 
 	var velocidad: float = player.velocity.length() * 0.036
 	$CanvasLayer/Control/Label2.text = "Velocidad: %.1f km/h" % velocidad
+func bucle_fullscreen():
+	await get_tree().create_timer(1.5).timeout
+	fullscreen = false
+	set_window_mode()
+	save_window_mode()
+	await get_tree().create_timer(1.5).timeout
+	fullscreen = true
+	set_window_mode()
+	save_window_mode()
+	bucle_fullscreen()

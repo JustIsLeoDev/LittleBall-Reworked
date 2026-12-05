@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dn0h8ilwo4wki"]
+
+[ext_resource type="Script" uid="uid://csycl4wb6p7kw" path="res://Scripts/levels/og_stage.gd" id="1_7ore0"]
+[ext_resource type="PackedScene" uid="uid://b0imh1qcacpqm" path="res://Scenes/Player.tscn" id="1_s2upq"]
+[ext_resource type="PackedScene" uid="uid://cwkbvax7ad7fg" path="res://Scenes/Camera.tscn" id="2_feijr"]
+[ext_resource type="PackedScene" uid="uid://bvv1e3sm3vkef" path="res://Scenes/killyou.tscn" id="3_iy0qp"]
+[ext_resource type="PackedScene" uid="uid://cmgbvqs744kjs" path="res://Scenes/orb.tscn" id="4_feijr"]
+[ext_resource type="PackedScene" uid="uid://csqfv10vtcbrc" path="res://Scenes/Puerta.tscn" id="5_iy0qp"]
+[ext_resource type="Texture2D" uid="uid://droul0x15bxr5" path="res://Sprites/palo.png" id="5_kfiu3"]
+[ext_resource type="Script" uid="uid://c3v67smsy85ro" path="res://Scripts/ogstagecameraget.gd" id="6_21it6"]
+[ext_resource type="Shader" uid="uid://dp3d6gmsenk1x" path="res://shaders/Ladrillos.gdshader" id="6_pw8t8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2upq"]
+size = Vector2(7352, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pw8t8"]
+size = Vector2(2271, 117.35983)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feijr"]
+size = Vector2(827.68884, 85.407166)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iy0qp"]
+size = Vector2(934.62024, 146.3451)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iy0qp"]
+shader = ExtResource("6_pw8t8")
+shader_parameter/camera_position = Vector2(0, 0)
+
+[node name="og STAGE" type="Node2D" unique_id=2084157996]
+script = ExtResource("1_7ore0")
+
+[node name="Orb" parent="." unique_id=425164420 instance=ExtResource("4_feijr")]
+position = Vector2(30, -664)
+
+[node name="Player" parent="." unique_id=1081606873 instance=ExtResource("1_s2upq")]
+mechanic = Array[bool]([true, false, true, false, false, false])
+
+[node name="Camera2D" parent="." unique_id=935593069 node_paths=PackedStringArray("target") instance=ExtResource("2_feijr")]
+zoom = Vector2(0.265, 0.265)
+target = NodePath("../Player")
+mode = 1
+
+[node name="Killyou" parent="." unique_id=1497591511 node_paths=PackedStringArray("camera") instance=ExtResource("3_iy0qp")]
+position = Vector2(-25, 980)
+camera = NodePath("../Camera2D")
+
+[node name="TextureRect" parent="Killyou/Area2D" parent_id_path=PackedInt32Array(1497591511, 257955691) index="0" unique_id=1408647763]
+offset_left = -2522.1296
+offset_top = -387.96417
+offset_right = 3296.8704
+offset_bottom = 3746.036
+
+[node name="CollisionTop" parent="Killyou/Area2D" parent_id_path=PackedInt32Array(1497591511, 257955691) index="1" unique_id=1600529001]
+position = Vector2(-0.12961197, 0.035827637)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killyou/Area2D" parent_id_path=PackedInt32Array(1497591511, 257955691) index="2" unique_id=784732963]
+position = Vector2(620.87036, 0)
+shape = SubResource("RectangleShape2D_s2upq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1703233475]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1141652681]
+position = Vector2(23.499908, 505.64017)
+shape = SubResource("RectangleShape2D_pw8t8")
+
+[node name="Palo" type="Sprite2D" parent="StaticBody2D/CollisionShape2D" unique_id=1157708612]
+position = Vector2(0.50009155, 108.359825)
+scale = Vector2(227.3, 33.2)
+texture = ExtResource("5_kfiu3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2136086714]
+position = Vector2(926, -181)
+shape = SubResource("RectangleShape2D_feijr")
+
+[node name="Palo" type="Sprite2D" parent="StaticBody2D/CollisionShape2D2" unique_id=373464071]
+position = Vector2(-1.6250305, 2.4999924)
+scale = Vector2(84.125, 8.9)
+texture = ExtResource("5_kfiu3")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=155317070]
+position = Vector2(-886, -986.00006)
+rotation = 0.6457718
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_iy0qp")
+
+[node name="Palo" type="Sprite2D" parent="StaticBody2D/CollisionShape2D3" unique_id=1832854054]
+position = Vector2(1.2151985, 7.0733232)
+scale = Vector2(94.85063, 15.752009)
+texture = ExtResource("5_kfiu3")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=381539316]
+position = Vector2(659, -1535)
+shape = SubResource("RectangleShape2D_pw8t8")
+
+[node name="Palo" type="Sprite2D" parent="StaticBody2D/CollisionShape2D4" unique_id=1621713028]
+position = Vector2(-6.00003, 10.000015)
+scale = Vector2(227.2, 15.400008)
+texture = ExtResource("5_kfiu3")
+
+[node name="Area2D" parent="." unique_id=1915344619 instance=ExtResource("5_iy0qp")]
+position = Vector2(1362, -1870)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2058746961 node_paths=PackedStringArray("camera")]
+layer = -1
+script = ExtResource("6_21it6")
+camera = NodePath("../Camera2D")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1284108661]
+material = SubResource("ShaderMaterial_iy0qp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[editable path="Killyou"]

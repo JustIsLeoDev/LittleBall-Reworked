@@ -89,6 +89,7 @@ func _on_quit_pressed() -> void:
 	visible = false
 	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 	Points._cancel_level()
+	Deathscreen.reset()
 
 
 func toggle_pause() -> void:

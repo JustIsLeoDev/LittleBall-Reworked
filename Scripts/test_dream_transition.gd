@@ -28,6 +28,7 @@ func _update_viewport_size() -> void:
 
 
 func _ready() -> void:
+	MusicManager.try_play_music_por_ruta(Global.datos_canciones[6][1])
 	add_to_group("scene_transition")
 	get_viewport().size_changed.connect(_on_size_changed)
 	_update_viewport_size()
@@ -49,7 +50,7 @@ func _ready() -> void:
 	PM.info_print("Referencias comprobadas correctamente")
 
 	_apply_state()
-
+	Global.can_pause = false
 
 func _apply_state() -> void:
 	match state:

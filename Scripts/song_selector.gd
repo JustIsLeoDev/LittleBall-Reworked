@@ -1,12 +1,16 @@
-
 extends Control
 
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var song_list: VBoxContainer = $CanvasLayer/Panel/ScrollContainer/VBoxContainer
 @onready var bypass_button: CheckButton = $CanvasLayer/Panel/MusicBypass
 
+
 func _ready() -> void:
 	canvas_layer.visible = false
+
+	song_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	song_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+
 	bypass_button.button_pressed = Global.music_bypass
 	_actualizar_bypass()
 	_cargar_lista_canciones()
@@ -22,11 +26,12 @@ func _cargar_lista_canciones() -> void:
 		var ruta: String = str(datos[1])
 		var bpm: float = float(datos[3])
 
-		var boton: Button = Button.new()
+		var boton: RichButton = RichButton.new()
 		boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		boton.text = titulo + " | " + str(bpm) + " BPM"
-		boton.custom_minimum_size = Vector2(0, 50)
+		boton.custom_minimum_size.y = 50
+		boton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
+		boton.set_bbcode(titulo + " | " + str(bpm) + " BPM")
 		boton.pressed.connect(_on_song_pressed.bind(ruta))
 
 		song_list.add_child(boton)

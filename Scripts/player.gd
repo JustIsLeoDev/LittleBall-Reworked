@@ -1,6 +1,13 @@
 class_name Player
 extends CharacterBody2D
-
+@export var mechanic: Array[bool] = [
+	true,  # 0 - Jump
+	true,  # 1 - Dash
+	true,  # 2 - Orb
+	true,  # 3 - Grapple
+	true,  # 4 - Heavy
+	true   # 5 - Libre
+]
 @export var ID:int
 
 
@@ -74,7 +81,6 @@ var Max_dash: int = int(df_Max_dash)
 @export var df_Max_jump: int = 1
 var Max_jump: int = int(df_Max_jump)
 
-var mechanic: Array[bool] = [true, true, true, true, true, true]
 
 func is_mechanic_enabled(index: int) -> bool:
 	if index < 0 or index >= mechanic.size():
@@ -675,7 +681,7 @@ func update_sprite_trail() -> void:
 		)
 
 		var alpha: float = get_trail_alpha(progress)
-		var scale_factor: float = get_trail_scale(progress)
+		#var scale_factor: float = get_trail_scale(progress)
 		var texture_size: Vector2 = trail_sprite.texture.get_size()
 		var target_size: Vector2 = Vector2(target_scale, target_scale)
 		var target_factor: Vector2 = target_size / texture_size
@@ -1356,7 +1362,7 @@ func process_orb_state(time_delta: float) -> void:
 		start_orb_jump()
 	return
 
-	process_horizontal_movement(time_delta)
+	#process_horizontal_movement(time_delta)
 	
 
 
@@ -1446,8 +1452,8 @@ func apply_global_config() -> void:
 	target_scale = Global.player_target_scale
 	#trail_enabled = Global.player_trail_enabled
 
-	trail_type = Global.player_trail_type
-	trail_style = Global.player_trail_style
+	trail_type = Global.player_trail_type as TrailType
+	trail_style = Global.player_trail_style as TrailStyle
 
 	trail_length = Global.player_trail_length
 	trail_spacing = Global.player_trail_spacing

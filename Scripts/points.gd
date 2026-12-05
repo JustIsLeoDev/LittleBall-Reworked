@@ -91,28 +91,27 @@ func _end_level() -> void:
 	visible = false
 
 
+
+
 func _get_time_text() -> String:
 	var total_milliseconds: int = int(elapsed_time * 1000.0)
 
 	var milliseconds: int = total_milliseconds % 1000
-	var total_seconds: int = total_milliseconds / 1000
+	var total_seconds: int = floori(float(total_milliseconds) / 1000.0)
 
 	var seconds: int = total_seconds % 60
-	var total_minutes: int = total_seconds / 60
-
+	var total_minutes: int = floori(float(total_seconds) / 60.0)
 	var minutes: int = total_minutes % 60
-	var total_hours: int = total_minutes / 60
+	var total_hours: int = floori(float(total_minutes) / 60.0)
 
 	var hours: int = total_hours % 24
-	var total_days: int = total_hours / 24
-
+	var total_days: int = floori(float(total_hours) / 24.0)
 	var days: int = total_days % 7
-	var total_weeks: int = total_days / 7
+	var total_weeks: int = floori(float(total_days) / 7.0)
 
 	var weeks: int = total_weeks % 4
-	var months: int = total_weeks / 4
-
-	var years: int = months / 12
+	var months: int = floori(float(total_weeks) / 4.0)
+	var years: int = floori(float(months) / 12.0)
 	months %= 12
 
 	if years > 0:

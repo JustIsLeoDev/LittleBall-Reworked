@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dnvf0w56viu2b" path="res://fonts/MontenegrinGothicOne-Regular.ttf" id="2_k0w1u"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1591368054]
+process_priority = 29
 script = ExtResource("1_emv3i")
 
 [node name="Panel" type="Panel" parent="." unique_id=1443934526]

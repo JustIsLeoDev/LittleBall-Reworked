@@ -15,10 +15,13 @@ func _input(event: InputEvent) -> void:
 			selector_ui.visible = not selector_ui.visible
 
 func _setup_room_selector() -> void:
+	if selector_ui != null:
+		return
+
 	selector_ui = Control.new()
 	selector_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	selector_ui.mouse_filter = Control.MOUSE_FILTER_STOP 
-	get_tree().root.add_child(selector_ui)
+	selector_ui.mouse_filter = Control.MOUSE_FILTER_PASS
+	add_child(selector_ui)
 
 	var panel = PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
@@ -44,30 +47,37 @@ func _setup_room_selector() -> void:
 	scroll.add_child(vbox_scenes)
 
 	var scenes := _get_scene_files(SCENES_PATH)
+
 	for scene_name in scenes:
 		var btn = Button.new()
 		btn.text = scene_name
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
 		var path = SCENES_PATH + scene_name
-		btn.pressed.connect(func(): 
-			selector_ui.queue_free()
-			selector_ui = null
+
+		btn.pressed.connect(func():
 			_change_scene(path)
 		)
+
 		vbox_scenes.add_child(btn)
 
 func _get_scene_files(path: String) -> Array:
 	var scenes: Array = []
 	var dir = DirAccess.open(path)
+
 	if dir:
 		dir.list_dir_begin()
 		var file_name = dir.get_next()
+
 		while file_name != "":
 			if not dir.current_is_dir() and file_name.ends_with(".tscn"):
 				scenes.append(file_name)
+
 			file_name = dir.get_next()
+
+		dir.list_dir_end()
+
 	return scenes
 
 func _change_scene(path: String) -> void:
 	get_tree().change_scene_to_file(path)
-	queue_free()

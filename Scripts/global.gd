@@ -1,5 +1,41 @@
-
 extends Node
+var datos_canciones: Array[Array] = [ # [titulo, ruta_audio, album, bpm, rotable]
+	[tr("s0"), "res://Music/Bolita.ogg", "", 185.0, true],
+	[tr("s1"), "res://Music/Genesis.ogg", "", 60.0, true],
+	[tr("s2"), "res://Music/Hero motiv.ogg", "", 60.0, true],
+	[tr("s3"), "res://Music/LittleBall stage 6.ogg", "", 165.0, true],
+	[tr("s4"), "res://Music/S13.ogg", "", 185.0, true],
+	[tr("s5"), "res://Music/S13(S20).ogg", "", 185.0, true],
+	[tr("s6"), "res://Music/S3_1.ogg", "", 165.0, true],
+	[tr("s7"), "res://Music/S67.ogg", "", 185.0, true],
+	[tr("s8"), "res://Music/Stage 5.ogg", "", 185.0, true],
+	[tr("s9"), "res://Music/Stage 5 reverb.ogg", "", 185.0, true],
+	[tr("s10"), "res://Music/Sya me canse de ahcer canciones para la bolita.ogg", "", 185.0, true],
+	[tr("s11"), "res://Music/Tone1.ogg", "", 175.0, true],
+	[tr("s12"), "res://Music/bolita 2.ogg", "", 185.0, true],
+	[tr("s13"), "res://Music/cancion jefe final bolita meme canela miedo.ogg", "", 185.0, true],
+	[tr("s14"), "res://Music/jkhglig.ogg", "", 185.0, true],
+	[tr("s15"), "res://Music/littleball.ogg", "", 185.0, true],
+	[tr("s16"), "res://Music/littleball2.ogg", "", 185.0, true],
+	[tr("s17"), "res://Music/no que no.ogg", "", 165.0, true],
+	[tr("s18"), "res://Music/pe causa.ogg", "", 10000.0, true],
+	[tr("s19"), "res://Music/pongase pilas mijo.ogg", "", 120.0, true],
+	[tr("s20"), "res://Music/s11.ogg", "", 185.0, true],
+	[tr("s21"), "res://Music/s112.ogg", "", 185.0, true],
+	[tr("s22"), "res://Music/s1222.ogg", "", 165.0, true],
+	[tr("s23"), "res://Music/silent.ogg", "", 185.0, true],
+	[tr("s24"), "res://Music/stage 7.ogg", "", 185.0, true],
+	[tr("s25"), "res://Music/genesis2.ogg", "", 64, true],
+	[tr("s26"), "res://Music/s431.ogg", "", 185, true],
+	[tr("s27"), "res://Music/Littleball 1.ogg", "", 185, true],
+	[tr("s28"), "res://Music/menu213.mp3", "", 185, true],
+	[tr("s29"), "res://Music/menu anemoia.mp3", "", 185, true],
+	[tr("s30"), "res://Music/menu littleball.ogg", "", 185, true],
+	[tr("s31"), "res://Music/idk12.ogg", "", 185, true],
+	[tr("s32"), "res://Music/liril bal dos.mp3", "", 185, true],
+]
+
+var can_f4 = true
 var indice_lan: int = 0
 var levels: Array[String] = []
 var level_stats: Dictionary = {}
@@ -83,7 +119,7 @@ var Target_level = null
 var stageact: int = 0
 var muertes: int = 0
 var debug: bool = true
-var version: String = "1.1.0"
+var version: String = "1.0.0"
 var is_online: bool = false
 var can_reset: bool = true
 var can_pause: bool = true
@@ -202,35 +238,7 @@ var player_trail_round_caps: bool = true
 
 
 
-# [titulo, ruta_audio, album, bpm, rotable]
-var datos_canciones: Array[Array] = [
-	["Bolita", "res://Music/Bolita.ogg", "", 185.0, true],
-	["Genesis", "res://Music/Genesis.ogg", "", 60.0, true],
-	["Hero motiv", "res://Music/Hero motiv.ogg", "", 60.0, true],
-	["LittleBall stage 6", "res://Music/LittleBall stage 6.ogg", "", 165.0, true],
-	["S13", "res://Music/S13.ogg", "", 185.0, true],
-	["S13(S20)", "res://Music/S13(S20).ogg", "", 185.0, true],
-	["S3_1", "res://Music/S3_1.ogg", "", 165.0, true],
-	["S67", "res://Music/S67.ogg", "", 185.0, true],
-	["Stage 5", "res://Music/Stage 5.ogg", "", 185.0, true],
-	["Stage 5 reverb", "res://Music/Stage 5 reverb.ogg", "", 185.0, true],
-	["Sya me canse de ahcer canciones para la bolita", "res://Music/Sya me canse de ahcer canciones para la bolita.ogg", "", 185.0, true],
-	["Tone1", "res://Music/Tone1.ogg", "", 175.0, true],
-	["bolita 2", "res://Music/bolita 2.ogg", "", 185.0, true],
-	["cancion jefe final bolita meme canela miedo", "res://Music/cancion jefe final bolita meme canela miedo.ogg", "", 185.0, true],
-	["jkhglig", "res://Music/jkhglig.ogg", "", 185.0, true],
-	["littleball", "res://Music/littleball.ogg", "", 185.0, true],
-	["littleball2", "res://Music/littleball2.ogg", "", 185.0, true],
-	["no que no", "res://Music/no que no.ogg", "", 165.0, true],
-	["pe causa", "res://Music/pe causa.ogg", "", 10000.0, true],
-	["pongase pilas mijo", "res://Music/pongase pilas mijo.ogg", "", 120.0, true],
-	["s11", "res://Music/s11.ogg", "", 185.0, true],
-	["La cancion que más odio", "res://Music/s112.ogg", "", 185.0, true],
-	["s1222", "res://Music/s1222.ogg", "", 165.0, true],
-	["silent", "res://Music/silent.ogg", "", 185.0, true],
-	["stage 7", "res://Music/stage 7.ogg", "", 185.0, true],
-	["Genesis 2", "res://Music/genesis2.ogg", "", 64, true]
-]
+
 
 
 
@@ -243,3 +251,7 @@ func get_levels_path() -> String:
 		DirAccess.make_dir_recursive_absolute(folder)
 
 	return folder.path_join("levels.json")
+
+
+
+var state_event_OG1 = 0

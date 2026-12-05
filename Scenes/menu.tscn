@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://ca017i5b1po5a" path="res://Scenes/sky.tscn" id="2_jsrd8"]
 [ext_resource type="PackedScene" uid="uid://dn4tajj1ampmx" path="res://Scenes/Updater.tscn" id="2_wwsa2"]
 [ext_resource type="Texture2D" uid="uid://bvw2uaf507mri" path="res://Sprites/littleball2.png" id="3_158mb"]
+[ext_resource type="Script" uid="uid://c6a3nc041d0ng" path="res://Scripts/texture_rectmenu1.gd" id="7_q3rjx"]
+[ext_resource type="AudioStream" uid="uid://djcqba7hm1n50" path="res://sounds/jumpsfx.ogg" id="8_q3rjx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u4yt8"]
 shader = ExtResource("1_1rerr")
@@ -19,12 +21,12 @@ shader_parameter/threshold = 0.2
 default_font = ExtResource("2_cayip")
 default_font_size = 65
 
-[node name="Menu" type="CanvasLayer" unique_id=1401566200]
+[node name="Menu" type="CanvasLayer" unique_id=1401566200 node_paths=PackedStringArray("texture_rect")]
 layer = 0
 script = ExtResource("1_wwsa2")
+texture_rect = NodePath("Control/Control/TextureRect")
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=1484938338]
-visible = false
 material = SubResource("ShaderMaterial_u4yt8")
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,7 +49,6 @@ mouse_filter = 2
 color = Color(1, 0.59589815, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1916590511]
-visible = false
 material = SubResource("ShaderMaterial_u4yt8")
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,8 +70,6 @@ mouse_filter = 1
 layout_mode = 1
 offset_left = -2.0
 offset_top = -3.0
-offset_right = -2.0
-offset_bottom = -3.0
 mouse_filter = 0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control2" unique_id=894928082]
@@ -164,9 +163,25 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Littleball2" type="Sprite2D" parent="Control/Control" unique_id=1085161678]
+visible = false
 position = Vector2(19.00003, -67.99997)
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_158mb")
+
+[node name="TextureRect" type="TextureRect" parent="Control/Control" unique_id=298685573]
+custom_minimum_size = Vector2(102, 102)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.006042
+offset_top = -120.813774
+offset_right = 49.993958
+offset_bottom = -18.813774
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+script = ExtResource("7_q3rjx")
 
 [node name="Label" type="Label" parent="Control" unique_id=89041486]
 layout_mode = 0
@@ -175,6 +190,10 @@ offset_top = 421.0
 offset_right = 62.0
 offset_bottom = 444.0
 text = "LABELMENUVERSION"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1324504969]
+stream = ExtResource("8_q3rjx")
+pitch_scale = 3.44
 
 [connection signal="pressed" from="Control2/HBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Control2/HBoxContainer/Quit" to="." method="_on_quit_pressed"]

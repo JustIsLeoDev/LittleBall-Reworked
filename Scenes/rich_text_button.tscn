@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ispobi66h1bl"]
+
+[ext_resource type="Script" uid="uid://cba05m51yxu42" path="res://Scripts/rich_text_button.gd" id="1_72qu0"]
+
+[node name="RichText Button" type="Button" unique_id=396047793]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_72qu0")

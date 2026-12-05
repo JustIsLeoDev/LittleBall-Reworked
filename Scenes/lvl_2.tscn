@@ -2,13 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dun4yvc5tnglg" path="res://Scripts/levels/lvl_2.gd" id="1_me6yq"]
 [ext_resource type="PackedScene" uid="uid://cwkbvax7ad7fg" path="res://Scenes/Camera.tscn" id="2_4gpqu"]
+[ext_resource type="Texture2D" uid="uid://cnyvkh6878cqh" path="res://Sprites/ba830ed3-0597-4e6d-a080-d2cc689fc462.png" id="2_58cxm"]
 [ext_resource type="PackedScene" uid="uid://b0imh1qcacpqm" path="res://Scenes/Player.tscn" id="3_47ln3"]
 [ext_resource type="PackedScene" uid="uid://bvv1e3sm3vkef" path="res://Scenes/killyou.tscn" id="4_wokn7"]
-[ext_resource type="PackedScene" uid="uid://g54twu3e0vxr" path="res://Scenes/chowder_node.tscn" id="5_e2npw"]
-[ext_resource type="Texture2D" uid="uid://bpiq8smst8cxs" path="res://Sprites/wallUT.png" id="6_e2npw"]
 [ext_resource type="PackedScene" uid="uid://dgwgt0to6440o" path="res://Scenes/Anclaje.tscn" id="7_k7lr0"]
 [ext_resource type="PackedScene" uid="uid://cmgbvqs744kjs" path="res://Scenes/orb.tscn" id="8_jlg5g"]
-[ext_resource type="Texture2D" uid="uid://bdfmkdtd4bg48" path="res://Sprites/white-brick-wall.jpg" id="9_xyqoj"]
 [ext_resource type="Texture2D" uid="uid://ccbqtjcjytnyd" path="res://Sprites/littleball2 - copia.png" id="10_xhqbt"]
 [ext_resource type="PackedScene" uid="uid://csqfv10vtcbrc" path="res://Scenes/Puerta.tscn" id="11_58cxm"]
 
@@ -18,22 +16,55 @@ size = Vector2(1769, 42)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xyqoj"]
 size = Vector2(2827.401, 145.40527)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlg5g"]
-size = Vector2(4308.6265, 118.50815)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhqbt"]
+size = Vector2(2952.65, 1.0861511)
 
 [node name="LVL2" type="Node2D" unique_id=1083825371]
+scale = Vector2(1.0197737, 1)
 script = ExtResource("1_me6yq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=582973476]
+
+[node name="COL1" type="CollisionShape2D" parent="StaticBody2D" unique_id=1894472553]
+position = Vector2(-78, 316)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="COL2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1425571299]
+position = Vector2(3447.5, -643)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1238916591]
+position = Vector2(1067.7004, -2194)
+shape = SubResource("RectangleShape2D_xyqoj")
+
+[node name="COL3" type="CollisionShape2D" parent="StaticBody2D" unique_id=752451752]
+position = Vector2(-3634, -3400)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="COL4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1629677108]
+position = Vector2(-1485, -2926)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="COL5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1151176282]
+position = Vector2(1096, -4412)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="COL6" type="CollisionShape2D" parent="StaticBody2D" unique_id=727947501]
+position = Vector2(757, -7978)
+shape = SubResource("RectangleShape2D_k7lr0")
+
+[node name="COL7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1302280862]
+position = Vector2(2471.1365, -6854)
+shape = SubResource("RectangleShape2D_k7lr0")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=389860793]
 z_index = -2
 scroll_scale = Vector2(0.2, 0.2)
-repeat_size = Vector2(7660, 3594)
 
 [node name="WhiteBrickWall" type="Sprite2D" parent="Parallax2D" unique_id=124346450]
 self_modulate = Color(0.31344825, 0.06588115, 0.5294118, 1)
-position = Vector2(853, -1649)
-scale = Vector2(1.985, 1.985)
-texture = ExtResource("9_xyqoj")
+scale = Vector2(3.8, 3.8)
+texture = ExtResource("2_58cxm")
 
 [node name="Camera2D" parent="." unique_id=935593069 node_paths=PackedStringArray("target") instance=ExtResource("2_4gpqu")]
 zoom = Vector2(0.08, 0.08)
@@ -42,51 +73,21 @@ mode = 3
 
 [node name="Killyou" parent="." unique_id=1497591511 node_paths=PackedStringArray("camera") instance=ExtResource("4_wokn7")]
 position = Vector2(-4.000004, 1575)
-scale = Vector2(5.825, 5.825)
-speed = 6.155
+scale = Vector2(5.8638864, 5.825)
 camera = NodePath("../Camera2D")
+speed = 400.0
 
-[node name="ChowderNode" parent="." unique_id=319617952 instance=ExtResource("5_e2npw")]
-pattern_texture = ExtResource("6_e2npw")
+[node name="TextureRect" parent="Killyou/Area2D" parent_id_path=PackedInt32Array(1497591511, 257955691) index="0" unique_id=1408647763]
+offset_left = -913.178
+offset_top = -180.54016
+offset_right = 86.82202
+offset_bottom = 819.45984
+scale = Vector2(1.8882626, 1.4438678)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="ChowderNode" unique_id=582973476]
-
-[node name="COL1" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1894472553]
-position = Vector2(-78, 316)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="COL2" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1425571299]
-position = Vector2(3447.5, -643)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1238916591]
-position = Vector2(1067.7004, -2194)
-shape = SubResource("RectangleShape2D_xyqoj")
-
-[node name="COL3" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=752451752]
-position = Vector2(-3634, -3400)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="COL4" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1629677108]
-position = Vector2(-1485, -2926)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="COL5" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1151176282]
-position = Vector2(1096, -4412)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=1737654590]
-position = Vector2(3213.465, -5519.8804)
-rotation = 2.4801128
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_jlg5g")
-
-[node name="COL6" type="CollisionShape2D" parent="ChowderNode/StaticBody2D" unique_id=727947501]
-position = Vector2(757, -7978)
-shape = SubResource("RectangleShape2D_k7lr0")
-
-[node name="Orb" parent="ChowderNode/StaticBody2D" unique_id=425164420 instance=ExtResource("8_jlg5g")]
-position = Vector2(3289, -7534)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killyou/Area2D" parent_id_path=PackedInt32Array(1497591511, 257955691) index="1" unique_id=1471762216]
+position = Vector2(19.777771, -48.72693)
+scale = Vector2(0.63705075, -1.8966992)
+shape = SubResource("RectangleShape2D_xhqbt")
 
 [node name="Marker2D" parent="." unique_id=784280885 instance=ExtResource("7_k7lr0")]
 position = Vector2(1294, -931)
@@ -96,6 +97,10 @@ position = Vector2(-1601, -4511)
 
 [node name="Orb" parent="." unique_id=169628392 instance=ExtResource("8_jlg5g")]
 position = Vector2(3516, -1496)
+
+[node name="Orb2" parent="." unique_id=425164420 instance=ExtResource("8_jlg5g")]
+position = Vector2(3289.0002, -7534)
+scale = Vector2(1.0863488, 0.9941417)
 
 [node name="Player" parent="." unique_id=1081606873 instance=ExtResource("3_47ln3")]
 z_index = 2
@@ -112,7 +117,16 @@ position = Vector2(-0.5915375, -0.7218628)
 current = true
 
 [node name="Node2D" parent="." unique_id=1832108446 instance=ExtResource("11_58cxm")]
-position = Vector2(299, -8124)
+position = Vector2(291.24106, -8295)
 scale = Vector2(1, 0.9229673)
-target_room = "res://Scenes/test_dream_transition.tscn"
+target_room = "res://Scenes/stage_3.tscn"
 level_fade = 3.0
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=415511905]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D2" unique_id=1506740983]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Node2D2/StaticBody2D" unique_id=1408706533]
+polygon = PackedVector2Array(1950.4327, -4516, 4512.766, -6449, 4153.863, -4902)
+
+[editable path="Killyou"]

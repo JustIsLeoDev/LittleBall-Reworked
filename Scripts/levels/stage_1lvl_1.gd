@@ -12,7 +12,8 @@ func _ready() -> void:
 		Points._start_timer()
 	if not Points.visible:
 		Points._toggle_visible()
-	MusicManager.try_play_music_por_ruta("res://Music/littleball2.ogg")
+	#MusicManager.try_play_music_por_ruta("res://Music/littleball2.ogg")
+	MusicManager.try_play_music_por_ruta(str(Global.datos_canciones[23][1]))
 	DiscordManager.actualizar_presence(
 	"LittleBall",
 	"Nivel 1",

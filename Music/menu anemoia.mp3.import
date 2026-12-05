@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwwad2q1m8x57"
+path="res://.godot/imported/menu anemoia.mp3-6089432ac7720d827ce9cc4f70685344.mp3str"
+
+[deps]
+
+source_file="res://Music/menu anemoia.mp3"
+dest_files=["res://.godot/imported/menu anemoia.mp3-6089432ac7720d827ce9cc4f70685344.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

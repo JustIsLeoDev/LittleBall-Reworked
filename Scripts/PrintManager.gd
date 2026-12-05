@@ -239,7 +239,7 @@ func warning_print(message: String) -> void:
 	_write_log("WARNING", message)
 func comment_print(message: String) -> void:
 	print_rich(
-		"[color=#FF00EA]Comment " + message + "[/color] (PM)"
+		"[color=#4EDEA5]Comment " + message + "[/color] (PM)"
 	)
 
 	_write_log("WARNING", message)

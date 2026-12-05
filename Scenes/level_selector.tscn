@@ -2,9 +2,23 @@
 
 [ext_resource type="Script" uid="uid://donjc4bgu5j6i" path="res://Scripts/levels/level_selector.gd" id="1_b8t80"]
 [ext_resource type="PackedScene" uid="uid://cixyvynuet7yy" path="res://Scenes/cannon.tscn" id="1_x3xpc"]
+[ext_resource type="Script" uid="uid://cf2sjtjk4ycbc" path="res://Scripts/levelselectorarea2d1.gd" id="3_yk0gq"]
+[ext_resource type="Script" uid="uid://gerxyjv40k2i" path="res://Scripts/area_2d2levelselector.gd" id="4_b8t80"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b8t80"]
-size = Vector2(10595, 322)
+size = Vector2(14196.5, 322)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6kw3"]
+size = Vector2(3228, 46.452637)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1awug"]
+size = Vector2(9.876953, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g3msu"]
+size = Vector2(180.30078, 83.80139)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oef0k"]
+size = Vector2(3720, 784)
 
 [node name="LevelSelector" type="Node2D" unique_id=1482330923]
 script = ExtResource("1_b8t80")
@@ -32,8 +46,44 @@ target_level = "res://Scenes/Stage1LVL1.tscn"
 [node name="StaticBody2D" type="StaticBody2D" parent="Colision" unique_id=951851962]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Colision/StaticBody2D" unique_id=952212706]
-position = Vector2(1744, -9)
+position = Vector2(-56.75, -9)
 shape = SubResource("RectangleShape2D_b8t80")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Colision/StaticBody2D" unique_id=1600841784]
+position = Vector2(-4870, -1085.2263)
+shape = SubResource("RectangleShape2D_t6kw3")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Colision/StaticBody2D" unique_id=1991151526]
+position = Vector2(-3259.0615, -840)
+shape = SubResource("RectangleShape2D_1awug")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1625442674]
 scale = Vector2(4, 4)
+
+[node name="cama" type="Node2D" parent="." unique_id=1862834187]
+
+[node name="Area2D" type="Area2D" parent="cama" unique_id=2000834678]
+script = ExtResource("3_yk0gq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cama/Area2D" unique_id=544996219]
+position = Vector2(-3768, -215)
+shape = SubResource("RectangleShape2D_g3msu")
+
+[node name="Label" type="Label" parent="cama" unique_id=1168337852]
+offset_left = -3894.0
+offset_top = -478.0
+offset_right = -3649.0
+offset_bottom = -386.0
+text = "Dormir?"
+resize_font_to_fit = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=723982545]
+script = ExtResource("4_b8t80")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1496181736]
+position = Vector2(-5204, -613)
+shape = SubResource("RectangleShape2D_oef0k")
+
+[connection signal="body_entered" from="cama/Area2D" to="cama/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

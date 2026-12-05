@@ -1,8 +1,10 @@
 extends CanvasLayer
+@export var texture_rect: TextureRect
 
 @onready var language_selector: OptionButton = $Control2/OptionButton
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	texture_rect.texture = preload("res://Sprites/littleball2 - copia.png")
 	$Control/Label.text = "Version: " + str(Global.version)
 	Global.can_pause = false
 	Global.pause = false
@@ -45,3 +47,14 @@ func reiniciar_valores():
 
 func _on_option_button_item_selected(index: int) -> void:
 	Global.language_item_sel(index)
+
+func _process(delta: float) -> void:
+	if Global.state_event_OG1 == 1:
+		texture_rect.texture = preload("res://Sprites/bolaog1.png")
+		$ColorRect.visible = true
+		$Control2/Control4.visible = false
+		MusicManager.try_play_music_por_ruta(Global.datos_canciones[13][1])
+	elif Global.state_event_OG1 == 2:
+		texture_rect.texture = preload("res://Sprites/bolaog2.png")
+	Global.player_sprite_texture = texture_rect.texture
+	delta = delta

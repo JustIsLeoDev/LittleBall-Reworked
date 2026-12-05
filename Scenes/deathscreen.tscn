@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dnvf0w56viu2b" path="res://fonts/MontenegrinGothicOne-Regular.ttf" id="2_nj0ii"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1097893720]
+layer = 0
 visible = false
 script = ExtResource("1_3anfm")
 
@@ -22,6 +23,7 @@ offset_left = 213.0
 offset_top = 340.0
 offset_right = 853.0
 offset_bottom = 488.0
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_nj0ii")
 theme_override_font_sizes/normal_font_size = 70
 bbcode_enabled = true
@@ -34,6 +36,7 @@ offset_left = 248.0
 offset_top = 418.0
 offset_right = 615.45544
 offset_bottom = 458.0
+mouse_filter = 2
 text = "Pulsa R para reiniciar"
 visible_characters = 1
 visible_ratio = 0.045454547

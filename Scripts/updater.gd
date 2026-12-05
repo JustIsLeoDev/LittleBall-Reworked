@@ -30,7 +30,7 @@ func check_for_updates() -> void:
 func _on_update_check_completed(
 	result: int,
 	response_code: int,
-	#headers: PackedStringArray,
+	headers: PackedStringArray,
 	body: PackedByteArray
 ) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS:

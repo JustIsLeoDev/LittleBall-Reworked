@@ -1,5 +1,14 @@
 
 extends Node
+# Música personal 2D
+var reproductores_personales: Dictionary = {}
+var volumenes_personales: Dictionary = {}
+var buses_personales: Dictionary = {}
+var efectos_pitch_personales: Dictionary = {}
+
+@export_group("Música personal 2D")
+@export var distancia_personal: float = 300.0
+@export var volumen_personal_db: float = 0.0
 
 @onready var music_player_1: AudioStreamPlayer = $"Player 1"
 @onready var music_player_2: AudioStreamPlayer = $"Player 2"
@@ -85,7 +94,7 @@ func _ready() -> void:
 	_configurar_album()
 	_configurar_texto()
 	_cargar_musica()
-	_comprobar_grupos()
+	#_comprobar_grupos()
 
 	musica_silenciada = PauseMenu.is_music_muted()
 
@@ -94,23 +103,29 @@ func _ready() -> void:
 		player.volume_db = VOLUMEN_SILENCIO_DB
 		player.stop()
 
-	if not music_player_1.finished.is_connected(_on_player_1_finished):
-		music_player_1.finished.connect(_on_player_1_finished)
-
-	if not music_player_2.finished.is_connected(_on_player_2_finished):
-		music_player_2.finished.connect(_on_player_2_finished)
-
-	PM.info_print("MÚSICA: Señales finished conectadas.")
+	#if not music_player_1.finished.is_connected(_on_player_1_finished):
+	#	music_player_1.finished.connect(_on_player_1_finished)
+#
+	#if not music_player_2.finished.is_connected(_on_player_2_finished):
+	#	music_player_2.finished.connect(_on_player_2_finished)
 
 	player_actual = music_player_1
 	player_siguiente = music_player_2
 
 	PM.info_print("REPRODUCTORES: Inicial actual=" + player_actual.name + " | siguiente=" + player_siguiente.name)
 
-	try_play_music_por_ruta("res://Music/s1222.ogg")
+	var seleccion = randi_range(1, 100)
+
+	if seleccion <= 25:
+		try_play_music_por_ruta(Global.datos_canciones[28][1])
+	elif seleccion <= 35:
+		try_play_music_por_ruta(Global.datos_canciones[29][1])
+	else:
+		try_play_music_por_ruta(Global.datos_canciones[30][1])
 
 
 func _process(delta: float) -> void:
+	_actualizar_volumenes_personales()
 	# Rotación del álbum.
 	if album_rotando and bpm_actual > 0.0 and bpm_referencia > 0.0:
 		var velocidad_actual: float = velocidad_rotacion * (bpm_actual / bpm_referencia)
@@ -170,7 +185,10 @@ func _configurar_album() -> void:
 
 	Album_texture.offset_top += distancia_icono
 	Album_texture.offset_bottom += distancia_icono
+	var texture_size: Vector2 = Album_texture.get_size()
+	var target_size: Vector2 = Vector2(40.0, 40.0)
 
+	Album_texture.scale = target_size / texture_size
 
 func _configurar_texto() -> void:
 	efecto_aparecer.bbcode = "fadein"
@@ -216,34 +234,34 @@ func _cargar_musica() -> void:
 	PM.satisfactory_print("Canciones cargadas: " + str(canciones.size()))
 
 
-func _comprobar_grupos() -> void:
-	for numero_grupo: int in range(groups.size()):
-		var grupo: Array = groups[numero_grupo]
-		var duracion_mayor: float = 0.0
-		var duracion_menor: float = INF
-		var audio_mayor: AudioStream = null
-		var audio_menor: AudioStream = null
-
-		for audio: AudioStream in grupo:
-			if audio == null:
-				continue
-
-			var duracion: float = audio.get_length()
-
-			if duracion > duracion_mayor:
-				duracion_mayor = duracion
-				audio_mayor = audio
-
-			if duracion < duracion_menor:
-				duracion_menor = duracion
-				audio_menor = audio
-
-		if is_equal_approx(duracion_mayor, duracion_menor):
-			PM.satisfactory_print("Grupo " + str(numero_grupo) + ": OK")
-		else:
-			PM.error_print("Grupo " + str(numero_grupo) + ":")
-			PM.error_print("  Más largo: " + str(audio_mayor) + " → " + str(duracion_mayor) + " segundos")
-			PM.error_print("  Más corto: " + str(audio_menor) + " → " + str(duracion_menor) + " segundos")
+#func _comprobar_grupos() -> void:
+#	for numero_grupo: int in range(groups.size()):
+#		var grupo: Array = groups[numero_grupo]
+#		var duracion_mayor: float = 0.0
+#		var duracion_menor: float = INF
+#		var audio_mayor: AudioStream = null
+#		var audio_menor: AudioStream = null
+#
+#		for audio: AudioStream in grupo:
+#			if audio == null:
+#				continue
+#
+#			var duracion: float = audio.get_length()
+#
+#			if duracion > duracion_mayor:
+#				duracion_mayor = duracion
+#				audio_mayor = audio
+#
+#			if duracion < duracion_menor:
+#				duracion_menor = duracion
+#				audio_menor = audio
+#
+#		if is_equal_approx(duracion_mayor, duracion_menor):
+#			PM.satisfactory_print("Grupo " + str(numero_grupo) + ": OK")
+#		else:
+#			PM.error_print("Grupo " + str(numero_grupo) + ":")
+#			PM.error_print("  Más largo: " + str(audio_mayor) + " → " + str(duracion_mayor) + " segundos")
+#			PM.error_print("  Más corto: " + str(audio_menor) + " → " + str(duracion_menor) + " segundos")
 
 
 func get_music_path(audio: AudioStream) -> String:
@@ -775,3 +793,222 @@ func _debug_reproductor(player: AudioStreamPlayer) -> void:
 		+ " | Posición: " + str(snappedf(posicion, 0.01))
 		+ " / " + str(duracion)
 	)
+# =========================================================
+# MÚSICA PERSONAL 2D
+# =========================================================
+
+func play_personal_music(
+	nueva_cancion: AudioStream,
+	radio: Node2D,
+	distancia: float = -1.0,
+	volumen_db: float = -999.0
+) -> void:
+
+	if nueva_cancion == null:
+		PM.error_print("MÚSICA PERSONAL: No se encontró la canción.")
+		return
+
+	if not is_instance_valid(radio) or not radio.is_inside_tree():
+		PM.error_print("MÚSICA PERSONAL: La radio no es válida.")
+		return
+
+	var reproductor: AudioStreamPlayer2D
+
+	# Buscar un reproductor existente para esta radio.
+	if reproductores_personales.has(radio):
+		reproductor = reproductores_personales[radio]
+
+		if not is_instance_valid(reproductor):
+			_retirar_bus_personal(radio)
+			reproductores_personales.erase(radio)
+			volumenes_personales.erase(radio)
+			reproductor = null
+
+	# Crear uno nuevo si no existe.
+	if reproductor == null:
+		reproductor = AudioStreamPlayer2D.new()
+		reproductor.name = "PersonalMusicPlayer"
+
+		# Cada radio obtiene un bus y un Pitch Shifter exclusivos.
+		var bus_personal: String = _crear_bus_personal(radio)
+		if bus_personal.is_empty():
+			PM.error_print("MÚSICA PERSONAL: No se pudo crear el bus de la radio.")
+			reproductor.free()
+			return
+
+		reproductor.bus = bus_personal
+		radio.add_child(reproductor)
+
+		reproductores_personales[radio] = reproductor
+
+		if not radio.tree_exiting.is_connected(
+			_on_personal_radio_exit.bind(radio)
+		):
+			radio.tree_exiting.connect(
+				_on_personal_radio_exit.bind(radio),
+				CONNECT_ONE_SHOT
+			)
+
+	# Configurar distancia.
+	reproductor.max_distance = (
+		distancia if distancia > 0.0 else distancia_personal
+	)
+
+	# Configurar volumen.
+	var volumen_final: float = (
+		volumen_db if volumen_db != -999.0 else volumen_personal_db
+	)
+
+	volumenes_personales[radio] = volumen_final
+
+	if PauseMenu.is_music_muted():
+		reproductor.volume_db = VOLUMEN_SILENCIO_DB
+	else:
+		reproductor.volume_db = volumen_final
+
+	# Reproducir.
+	reproductor.stream = nueva_cancion
+	reproductor.play()
+
+	PM.satisfactory_print(
+		"MÚSICA PERSONAL: Reproduciendo "
+		+ nueva_cancion.resource_path
+	)
+
+
+func play_personal_music_por_ruta(
+	ruta: String,
+	radio: Node2D,
+	distancia: float = -1.0,
+	volumen_db: float = -999.0
+) -> void:
+
+	if Global.music_bypass:
+		return
+
+	var cancion: AudioStream = load(ruta)
+
+	if cancion == null:
+		PM.error_print("MÚSICA PERSONAL: No se pudo cargar " + ruta)
+		return
+
+	play_personal_music(
+		cancion,
+		radio,
+		distancia,
+		volumen_db
+	)
+
+
+func stop_personal_music(radio: Node2D) -> void:
+
+	if not reproductores_personales.has(radio):
+		return
+
+	var reproductor: AudioStreamPlayer2D = reproductores_personales[radio]
+
+	if is_instance_valid(reproductor):
+		reproductor.stop()
+		reproductor.queue_free()
+
+	_retirar_bus_personal(radio)
+	reproductores_personales.erase(radio)
+	volumenes_personales.erase(radio)
+
+	PM.info_print("MÚSICA PERSONAL: Radio detenida y bus eliminado.")
+
+
+func stop_all_personal_music() -> void:
+
+	for radio: Node2D in reproductores_personales.keys():
+		stop_personal_music(radio)
+
+
+func _on_personal_radio_exit(radio: Node2D) -> void:
+
+	# El reproductor es hijo de la radio y se libera con ella.
+	_retirar_bus_personal(radio)
+	reproductores_personales.erase(radio)
+	volumenes_personales.erase(radio)
+	PM.info_print("MÚSICA PERSONAL: Radio eliminada; bus liberado.")
+
+
+func _actualizar_volumenes_personales() -> void:
+
+	var silenciada: bool = PauseMenu.is_music_muted()
+
+	for radio: Node2D in reproductores_personales.keys():
+
+		var reproductor: AudioStreamPlayer2D = reproductores_personales[radio]
+
+		if not is_instance_valid(reproductor):
+			continue
+
+		var volumen: float = float(
+			volumenes_personales.get(radio, volumen_personal_db)
+		)
+
+		reproductor.volume_db = (
+			VOLUMEN_SILENCIO_DB if silenciada else volumen
+		)
+# =========================================================
+# PITCH SHIFT INDIVIDUAL POR RADIO
+# =========================================================
+
+func _crear_bus_personal(radio: Node2D) -> String:
+	if AudioServer.get_bus_index("Music") == -1:
+		PM.error_print("MÚSICA PERSONAL: No existe el bus 'Music'.")
+		return ""
+
+	var nombre_bus: String = "Radio_%s" % str(radio.get_instance_id())
+	var sufijo: int = 1
+
+	while AudioServer.get_bus_index(nombre_bus) != -1:
+		nombre_bus = "Radio_%s_%s" % [str(radio.get_instance_id()), str(sufijo)]
+		sufijo += 1
+
+	var indice_bus: int = AudioServer.bus_count
+	AudioServer.add_bus(indice_bus)
+	AudioServer.set_bus_name(indice_bus, nombre_bus)
+	AudioServer.set_bus_send(indice_bus, "Music")
+
+	var efecto: AudioEffectPitchShift = AudioEffectPitchShift.new()
+	AudioServer.add_bus_effect(indice_bus, efecto)
+
+	buses_personales[radio] = nombre_bus
+	efectos_pitch_personales[radio] = efecto
+
+	PM.satisfactory_print(
+		"MÚSICA PERSONAL: Bus creado: " + nombre_bus + " → Music"
+	)
+	return nombre_bus
+
+
+func _retirar_bus_personal(radio: Node2D) -> void:
+	var nombre_bus: String = str(buses_personales.get(radio, ""))
+
+	efectos_pitch_personales.erase(radio)
+	buses_personales.erase(radio)
+
+	if nombre_bus.is_empty():
+		return
+
+	var indice_bus: int = AudioServer.get_bus_index(nombre_bus)
+	if indice_bus != -1:
+		AudioServer.remove_bus(indice_bus)
+		PM.info_print("MÚSICA PERSONAL: Bus eliminado: " + nombre_bus)
+
+
+func set_personal_pitch(
+	radio: Node2D,
+	nuevo_pitch: float
+) -> void:
+	if not efectos_pitch_personales.has(radio):
+		return
+
+	var efecto: AudioEffectPitchShift = efectos_pitch_personales[radio]
+	if not is_instance_valid(efecto):
+		return
+
+	# Pitch shifting conserva la velocidad y duración de reproducción.
+	efecto.pitch_scale = clampf(nuevo_pitch, 0.5, 2.0)

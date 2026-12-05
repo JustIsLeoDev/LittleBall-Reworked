@@ -16,7 +16,7 @@ extends Area2D
 @onready var collision_parent: Node2D = $Node2D
 
 var cam
-
+@export var id = 0
 var target_alpha: float = 1.0
 var launch_time: float = 0.0
 var player: Node2D = null
@@ -30,6 +30,13 @@ var cannon_return_time: float = 0.0
 var cannon_start_rotation: float = 0.0
 
 func _ready() -> void:
+	if Global.state_event_OG1 != 0:
+		if id == 0:
+			target_level = "res://Scenes/og_stage.tscn"
+		elif id == 1:
+			queue_free()
+			
+		
 	cam = get_tree().get_first_node_in_group("CamDreamLevelSelectorMenu2")
 
 	if cam == null:

@@ -14,3 +14,5 @@ func _ready() -> void:
 	"icon_main",
     "LittleBall"
 )
+	if Global.state_event_OG1 != 0:
+		$CanvasLayer/Control.visible = false
