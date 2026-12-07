@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dxmkaixxehqhm"
+path="res://.godot/imported/concepto final.ogg-3ab2e16b902f47e7b6f80ef3f81c06eb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/concepto final.ogg"
+dest_files=["res://.godot/imported/concepto final.ogg-3ab2e16b902f47e7b6f80ef3f81c06eb.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

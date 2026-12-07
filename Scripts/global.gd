@@ -33,6 +33,7 @@ var datos_canciones: Array[Array] = [ # [titulo, ruta_audio, album, bpm, rotable
 	[tr("s30"), "res://Music/menu littleball.ogg", "", 185, true],
 	[tr("s31"), "res://Music/idk12.ogg", "", 185, true],
 	[tr("s32"), "res://Music/liril bal dos.mp3", "", 185, true],
+	[tr("s33"), "res://Music/concepto final.ogg", "", 185, true],
 ]
 
 var can_f4 = true

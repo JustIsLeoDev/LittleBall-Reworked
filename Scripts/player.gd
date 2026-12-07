@@ -9,12 +9,6 @@ extends CharacterBody2D
 	true   # 5 - Libre
 ]
 @export var ID:int
-
-
-
-
-
-
 @export_category("Heavy Mechanic")
 @export var heavy_fall_multiplier: float = 2.5
 @export var heavy_landing_scale: Vector2 = Vector2(1.5, 0.5)

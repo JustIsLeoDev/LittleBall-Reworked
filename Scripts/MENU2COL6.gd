@@ -21,3 +21,4 @@ func _on_body_entered(body: Node2D) -> void:
 
 		if camera:
 			camera.mode = camera.MODE.FOLLOWY
+		Global.dificulty = "normal"

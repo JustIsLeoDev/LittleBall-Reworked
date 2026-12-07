@@ -1,4 +1,3 @@
-
 extends Node2D
 
 var fullscreen: bool = false
@@ -27,10 +26,15 @@ const DEFAULT_VOLUME: float = 100.0
 @export var lowpass_debug: bool = false
 @export var audit_interval: float = 0.5
 
+var sala_escena: PackedScene = preload("res://Scenes/SalvaPantallas.tscn")
+var sala: CanvasLayer = null
+
+var window_manager_pid: int = -1
+var ruta: String = ProjectSettings.globalize_path("res://tools/window.exe")
+
 
 func _ready() -> void:
-	#bucle_fullscreen()
-	#get_tree().debug_collisions_hint = true
+	$Timer.start()
 
 	previous_global_pause = Global.pause
 	previous_tree_paused = get_tree().paused
@@ -52,7 +56,6 @@ func _ready() -> void:
 		_log_lowpass("INIT", "Bus Music: %d" % music_bus)
 
 		var effect_count: int = AudioServer.get_bus_effect_count(music_bus)
-		_log_lowpass("INIT", "Efectos en Music: %d" % effect_count)
 
 		for i: int in range(effect_count):
 			var bus_effect: AudioEffect = AudioServer.get_bus_effect(music_bus, i)
@@ -60,11 +63,7 @@ func _ready() -> void:
 			_log_lowpass(
 				"INIT",
 				"Efecto %d: %s, habilitado=%s"
-				% [
-					i,
-					bus_effect.get_class(),
-					str(AudioServer.is_bus_effect_enabled(music_bus, i))
-				]
+				% [i, bus_effect.get_class(), str(AudioServer.is_bus_effect_enabled(music_bus, i))]
 			)
 
 			if bus_effect is AudioEffectLowPassFilter:
@@ -93,18 +92,14 @@ func _ready() -> void:
 
 	load_window_mode()
 	load_audio_settings()
-
 	_log_lowpass("INIT", "Monitor inicializado.")
 
 
-# --------------------------------------------------
 # CONFIGURACIÓN DE VENTANA
-# --------------------------------------------------
 
 func save_window_mode() -> void:
 	var config: ConfigFile = ConfigFile.new()
 	config.load(CONFIG_PATH)
-
 	config.set_value("Display", "fullscreen", fullscreen)
 
 	var error: Error = config.save(CONFIG_PATH)
@@ -117,11 +112,7 @@ func load_window_mode() -> void:
 	var config: ConfigFile = ConfigFile.new()
 	var error: Error = config.load(CONFIG_PATH)
 
-	if error == OK:
-		fullscreen = config.get_value("Display", "fullscreen", false)
-	else:
-		fullscreen = false
-
+	fullscreen = config.get_value("Display", "fullscreen", false) if error == OK else false
 	set_window_mode()
 
 
@@ -141,10 +132,7 @@ func set_window_mode() -> void:
 		DisplayServer.window_set_position(Vector2i(position_x, position_y))
 
 
-# --------------------------------------------------
 # CONFIGURACIÓN DE AUDIO
-# Compatible con PauseMenu
-# --------------------------------------------------
 
 func load_audio_settings() -> void:
 	var config: ConfigFile = ConfigFile.new()
@@ -154,17 +142,8 @@ func load_audio_settings() -> void:
 	var sfx_volume: float = DEFAULT_VOLUME
 
 	if error == OK:
-		music_volume = clampf(
-			config.get_value("audio", "music_volume", DEFAULT_VOLUME),
-			0.0,
-			100.0
-		)
-
-		sfx_volume = clampf(
-			config.get_value("audio", "sfx_volume", DEFAULT_VOLUME),
-			0.0,
-			100.0
-		)
+		music_volume = clampf(config.get_value("audio", "music_volume", DEFAULT_VOLUME), 0.0, 100.0)
+		sfx_volume = clampf(config.get_value("audio", "sfx_volume", DEFAULT_VOLUME), 0.0, 100.0)
 
 	apply_bus_volume("Music", music_volume)
 	apply_bus_volume("SFX", sfx_volume)
@@ -185,9 +164,7 @@ func apply_bus_volume(bus_name: String, value: float) -> void:
 	AudioServer.set_bus_volume_db(bus_index, volume_db)
 
 
-# --------------------------------------------------
 # DEPURACIÓN LOWPASS
-# --------------------------------------------------
 
 func _log_lowpass(category: String, message: String) -> void:
 	if not lowpass_debug:
@@ -202,8 +179,6 @@ func _log_lowpass(category: String, message: String) -> void:
 			PM.warning_print(formatted)
 		"INIT", "TWEEN":
 			PM.info_print(formatted)
-		"REQUEST", "STACK", "AUDIT", "STATE", "FOCUS", "SCENE", "PAUSE", "INPUT":
-			PM.normal_print(formatted)
 		_:
 			PM.normal_print(formatted)
 
@@ -225,18 +200,7 @@ func _toggle_lowpass_logs() -> void:
 func set_lowpass(cutoff: float) -> void:
 	lowpass_request_count += 1
 
-	_log_lowpass(
-		"REQUEST",
-		"#%d set_lowpass(%.1f Hz) | Global.pause=%s | lowpass=%s | tree.paused=%s | escena=%s"
-		% [
-			lowpass_request_count,
-			cutoff,
-			str(Global.pause),
-			str(lowpass),
-			str(get_tree().paused),
-			str(get_tree().current_scene.scene_file_path) if get_tree().current_scene else "null"
-		]
-	)
+	_log_lowpass("REQUEST", "#%d set_lowpass(%.1f Hz)" % [lowpass_request_count, cutoff])
 
 	if lowpass_debug:
 		_log_lowpass("STACK", "Pila de llamadas: %s" % str(get_stack()))
@@ -246,21 +210,12 @@ func set_lowpass(cutoff: float) -> void:
 		return
 
 	if filter_tween and filter_tween.is_running():
-		_log_lowpass("TWEEN", "Cancelando tween anterior. Cutoff actual=%.1f Hz" % effect.cutoff_hz)
 		filter_tween.kill()
 
 	filter_tween = create_tween()
 	filter_tween.set_trans(Tween.TRANS_SINE)
 	filter_tween.set_ease(Tween.EASE_IN_OUT)
-
 	filter_tween.tween_property(effect, "cutoff_hz", cutoff, filter_time)
-
-	_log_lowpass(
-		"TWEEN",
-		"Inicio: %.1f -> %.1f Hz | duración=%.2f s"
-		% [effect.cutoff_hz, cutoff, filter_time]
-	)
-
 	filter_tween.finished.connect(_on_lowpass_tween_finished.bind(cutoff))
 
 
@@ -269,12 +224,7 @@ func _on_lowpass_tween_finished(target_cutoff: float) -> void:
 		return
 
 	last_audited_cutoff = effect.cutoff_hz
-
-	_log_lowpass(
-		"TWEEN",
-		"Finalizado. Objetivo=%.1f Hz | real=%.1f Hz | Global.pause=%s | lowpass=%s"
-		% [target_cutoff, effect.cutoff_hz, str(Global.pause), str(lowpass)]
-	)
+	_log_lowpass("TWEEN", "Finalizado. Objetivo=%.1f Hz | real=%.1f Hz" % [target_cutoff, effect.cutoff_hz])
 
 
 func _audit_lowpass(delta: float) -> void:
@@ -294,118 +244,85 @@ func _audit_lowpass(delta: float) -> void:
 		return
 
 	if not is_equal_approx(current_cutoff, last_audited_cutoff):
-		_log_lowpass(
-			"WARNING",
-			"El cutoff cambió fuera de un tween registrado. Anterior=%.1f Hz | actual=%.1f Hz"
-			% [last_audited_cutoff, current_cutoff]
-		)
-
+		_log_lowpass("WARNING", "Cutoff cambiado externamente: %.1f Hz" % current_cutoff)
 		last_audited_cutoff = current_cutoff
 
 
 func _audit_state() -> void:
 	if Global.pause != previous_global_pause:
-		_log_lowpass(
-			"PAUSE",
-			"Global.pause cambió: %s -> %s | tree.paused=%s | lowpass=%s | escena=%s"
-			% [
-				str(previous_global_pause),
-				str(Global.pause),
-				str(get_tree().paused),
-				str(lowpass),
-				str(get_tree().current_scene.scene_file_path) if get_tree().current_scene else "null"
-			]
-		)
-
+		_log_lowpass("PAUSE", "Global.pause cambió.")
 		previous_global_pause = Global.pause
 
 	if get_tree().paused != previous_tree_paused:
-		_log_lowpass(
-			"PAUSE",
-			"SceneTree.paused cambió: %s -> %s | Global.pause=%s"
-			% [str(previous_tree_paused), str(get_tree().paused), str(Global.pause)]
-		)
-
+		_log_lowpass("PAUSE", "SceneTree.paused cambió.")
 		previous_tree_paused = get_tree().paused
 
 	if get_tree().current_scene:
 		var scene_path: String = get_tree().current_scene.scene_file_path
 
 		if scene_path != previous_scene_path:
-			_log_lowpass(
-				"SCENE",
-				"Cambio de escena: %s -> %s | Global.pause=%s | lowpass=%s"
-				% [previous_scene_path, scene_path, str(Global.pause), str(lowpass)]
-			)
-
+			_log_lowpass("SCENE", "Cambio de escena: %s -> %s" % [previous_scene_path, scene_path])
 			previous_scene_path = scene_path
 
 	var player: Node = get_tree().get_first_node_in_group("Player")
 	var player_id: int = player.get_instance_id() if player else 0
 
 	if player_id != previous_player_id:
-		_log_lowpass(
-			"STATE",
-			"Player del grupo cambió: ID %d -> %d"
-			% [previous_player_id, player_id]
-		)
-
+		_log_lowpass("STATE", "Player cambiado: %d -> %d" % [previous_player_id, player_id])
 		previous_player_id = player_id
 
 
-# --------------------------------------------------
 # INPUT
-# --------------------------------------------------
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
 		_toggle_lowpass_logs()
 		return
 
+	if event:
+		$Timer.start()
+
 	if event.is_action_released("F4"):
-		if Global.can_f4 == false:
+		if not Global.can_f4:
 			return
+
 		fullscreen = not fullscreen
 		set_window_mode()
 		save_window_mode()
 
 	if event.is_action_pressed("Pause") and Global.can_pause:
-		_log_lowpass("INPUT", "Acción Pause recibida. Global.pause=%s" % str(Global.pause))
+		_log_lowpass("INPUT", "Pause recibida.")
 		PauseMenu.toggle_pause()
-		_log_lowpass("INPUT", "PauseMenu.toggle_pause() ejecutado.")
 
 	if Global.debug:
-		if event.is_action_pressed("Reiniciar"):
-			if Global.can_reset:
-				var is_transition_scene: bool = false
+		if event.is_action_pressed("Reiniciar") and Global.can_reset:
+			var is_transition_scene: bool = false
 
-				if is_instance_valid(get_tree().current_scene):
-					is_transition_scene = get_tree().current_scene.scene_file_path == "res://Scenes/test_dream_transition.tscn"
+			if is_instance_valid(get_tree().current_scene):
+				is_transition_scene = get_tree().current_scene.scene_file_path == "res://Scenes/test_dream_transition.tscn"
 
-				if is_transition_scene:
-					var transition: Node = get_tree().get_first_node_in_group("scene_transition")
+			if is_transition_scene:
+				var transition: Node = get_tree().get_first_node_in_group("scene_transition")
 
-					if is_instance_valid(transition):
-						if transition.Actual_room == 1:
-							return
-
-				Points._reset_key()
-
-				get_tree().reload_current_scene()
-
-				if is_transition_scene:
-					await get_tree().scene_changed
-
-					var transition: Node = get_tree().get_first_node_in_group("scene_transition")
-
-					if is_instance_valid(transition):
-						transition.set_state(transition.STATE.AFTER_TRANSITION)
-
-				if Global.dificulty == "masoquista":
-					Global.muertes += 1
+				if is_instance_valid(transition) and transition.Actual_room == 1:
 					return
 
-				Points._start_timer()
+			Points._reset_key()
+			get_tree().reload_current_scene()
+
+			if is_transition_scene:
+				await get_tree().scene_changed
+
+				var transition: Node = get_tree().get_first_node_in_group("scene_transition")
+
+				if is_instance_valid(transition):
+					transition.set_state(transition.STATE.AFTER_TRANSITION)
+
+			if Global.dificulty == "masoquista":
+				Global.muertes += 1
+				return
+
+			Points._start_timer()
 
 		if event.is_action_pressed("0"):
 			MusicManager.try_play_music(MusicManager.s10)
@@ -443,35 +360,21 @@ func _input(event: InputEvent) -> void:
 				fog.visible = enabled
 
 
-# --------------------------------------------------
 # NOTIFICACIONES
-# --------------------------------------------------
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		lowpass = true
 		focus_out_count += 1
-
-		_log_lowpass(
-			"FOCUS",
-			"FOCUS_OUT #%d | Global.pause=%s | tree.paused=%s"
-			% [focus_out_count, str(Global.pause), str(get_tree().paused)]
-		)
+		_log_lowpass("FOCUS", "FOCUS_OUT #%d" % focus_out_count)
 
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		lowpass = false
 		focus_in_count += 1
-
-		_log_lowpass(
-			"FOCUS",
-			"FOCUS_IN #%d | Global.pause=%s | tree.paused=%s"
-			% [focus_in_count, str(Global.pause), str(get_tree().paused)]
-		)
+		_log_lowpass("FOCUS", "FOCUS_IN #%d" % focus_in_count)
 
 
-# --------------------------------------------------
 # PROCESS
-# --------------------------------------------------
 
 func _process(delta: float) -> void:
 	_audit_state()
@@ -479,18 +382,8 @@ func _process(delta: float) -> void:
 	var new_lowpass: bool = Global.pause or lowpass
 
 	if new_lowpass != last_lowpass:
-		_log_lowpass(
-			"STATE",
-			"Estado lowpass: %s -> %s | Global.pause=%s | foco_perdido=%s"
-			% [str(last_lowpass), str(new_lowpass), str(Global.pause), str(lowpass)]
-		)
-
 		last_lowpass = new_lowpass
-
-		if new_lowpass:
-			set_lowpass(500.0)
-		else:
-			set_lowpass(21000.0)
+		set_lowpass(500.0 if new_lowpass else 21000.0)
 
 	_audit_lowpass(delta)
 
@@ -502,13 +395,27 @@ func _process(delta: float) -> void:
 
 	var velocidad: float = player.velocity.length() * 0.036
 	$CanvasLayer/Control/Label2.text = "Velocidad: %.1f km/h" % velocidad
-func bucle_fullscreen():
+
+
+func bucle_fullscreen() -> void:
 	await get_tree().create_timer(1.5).timeout
 	fullscreen = false
 	set_window_mode()
 	save_window_mode()
+
 	await get_tree().create_timer(1.5).timeout
 	fullscreen = true
 	set_window_mode()
 	save_window_mode()
+
 	bucle_fullscreen()
+
+
+# SALVAPANTALLAS
+
+func _on_timer_timeout() -> void:
+	if is_instance_valid(sala):
+		return
+
+	sala = sala_escena.instantiate()
+	add_child(sala)

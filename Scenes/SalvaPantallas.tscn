@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://dix2bdln0kbvc"]
+
+[ext_resource type="Script" uid="uid://hknb4j6n1lw7" path="res://Scripts/salva_pantallas.gd" id="1_c18l7"]
+[ext_resource type="Texture2D" uid="uid://bvw2uaf507mri" path="res://Sprites/littleball2.png" id="2_lsdle"]
+[ext_resource type="Script" uid="uid://cjt1lpcn4101x" path="res://Scripts/mazescreensaver.gd" id="3_j3ohy"]
+[ext_resource type="FontFile" uid="uid://dtr8f7a1mjh1f" path="res://fonts/Perfect DOS VGA 437 Win.ttf" id="4_xyoju"]
+[ext_resource type="Texture2D" uid="uid://droul0x15bxr5" path="res://Sprites/palo.png" id="5_eakhv"]
+[ext_resource type="Shader" uid="uid://bylg5f4slkccr" path="res://shaders/Pixels.gdshader" id="6_eakhv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fhlrj"]
+font = ExtResource("4_xyoju")
+
+[sub_resource type="LabelSettings" id="LabelSettings_o6sdm"]
+font = ExtResource("4_xyoju")
+font_color = Color(0, 0, 0.6901961, 1)
+shadow_size = 3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xyoju"]
+shader = ExtResource("6_eakhv")
+shader_parameter/pixel_size = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1890569181]
+layer = 32
+script = ExtResource("1_c18l7")
+
+[node name="Control" type="Control" parent="." unique_id=829367880]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1038430653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DVD" type="Control" parent="Control" unique_id=165355604]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 480.0
+
+[node name="Ball" type="TextureRect" parent="Control/DVD" unique_id=1360943526]
+layout_mode = 1
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("2_lsdle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MAZE" type="Control" parent="Control" unique_id=817956242]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_j3ohy")
+
+[node name="CRASHWIN" type="Control" parent="Control" unique_id=2135535164]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/CRASHWIN" unique_id=947081113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0.6901961, 1)
+
+[node name="Label" type="Label" parent="Control/CRASHWIN" unique_id=1671440922]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.071
+anchor_top = 0.343
+anchor_right = 0.229
+anchor_bottom = 0.343
+offset_right = 40.0
+offset_bottom = 23.0
+text = "
+
+An error has occurred.  To continue:
+
+Press Enter to return to Windows, or
+
+Press CTRL+ALT+DEL to restart your computer.  If you do this,
+you will lose any unsaved information in all open applications.
+
+Error: 0E : 016F : BFF9B3D4
+
+                   Press any key to continue "
+label_settings = SubResource("LabelSettings_fhlrj")
+
+[node name="TextureRect" type="TextureRect" parent="Control/CRASHWIN" unique_id=765519395]
+modulate = Color(0.6431373, 0.6431373, 0.63529414, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.355
+anchor_right = 0.514
+anchor_bottom = 0.355
+offset_left = -25.400024
+offset_top = -10.06752
+offset_right = 27.040009
+offset_bottom = 10.067474
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_eakhv")
+expand_mode = 1
+
+[node name="Label2" type="Label" parent="Control/CRASHWIN" unique_id=1706612081]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.359
+anchor_right = 0.5
+anchor_bottom = 0.401
+offset_left = -31.5
+offset_top = -8.0
+offset_right = 31.5
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Windows"
+label_settings = SubResource("LabelSettings_o6sdm")
+
+[node name="CRASHLIN" type="Control" parent="Control" unique_id=1003939621]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/CRASHLIN" unique_id=1426307314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/CRASHLIN" unique_id=795026444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("4_xyoju")
+bbcode_enabled = true
+text = "[color=#C0C0C0]audit(1724679221.271:0): initialized[/color]
+
+[color=#C0C0C0]Welcome to the [/color][color=#FFFF00]MORPHIX[/color][color=#C0C0C0] liveCD![/color]
+
+[color=#00FF00]Found SCSI device(s) handled by [/color][color=#FF00FF]aha152x.ko[/color][color=#00FF00].[/color]
+[color=#00FF00]Found SCSI device(s) handled by [/color][color=#FF00FF]atp870u.ko[/color][color=#00FF00].[/color]
+[color=#00FF00]Found SCSI device(s) handled by [/color][color=#FF00FF]megaraid.ko[/color][color=#00FF00].[/color]
+[color=#00FF00]Found SCSI device(s) handled by [/color][color=#FF00FF]a100u2w.ko[/color][color=#00FF00].[/color]
+[color=#00FF00]Accessing MORPHIX CDROM at /dev/hdc...[/color]
+[color=#0000FF]Enabling DMA acceleration for: hda    [VBOX HARDDISK][/color]
+[color=#0000FF]Enabling DMA acceleration for: hdc    [VBOX CD-ROM][/color]
+
+[color=#C0C0C0]Copying /cdrom to RamDisk/Harddisk, please be patient...[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]cloop: unloaded.[/color]
+
+[color=#0000FF]Setting paths...[/color][color=#C0C0C0]Out of Memory: Killed process 700 (cp).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 701 (test).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]/linuxrc: 543: awk: not found[/color]
+[color=#C0C0C0]/linuxrc: 543: awk: not found[/color]
+[color=#C0C0C0]Out of Memory: Killed process 702 (rm).[/color]
+[color=#C0C0C0]Out of Memory: Killed process 705 (echo).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 706 (expr).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 707 (expr).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 708 (test).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 709 (mkdir).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 710 (test).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 711 (echo).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]Out of Memory: Killed process 712 (mkdir).[/color]
+[color=#C0C0C0]Terminated[/color]
+[color=#C0C0C0]/linuxrc: 543: cannot create /var/run/utmp: Directory nonexistent[/color]
+[color=#C0C0C0]VFS: Cannot open root device \"<NULL>\" or unknown-block(9,0)[/color]
+[color=#C0C0C0]Please append a correct \"root=\" boot option[/color]
+[color=#C0C0C0]Kernel panic: VFS: Unable to mount root fs on unknown-block(9,0)[/color]
+[color=#C0C0C0]_[/color]
+"
+scroll_active = false
+tab_size = 24
+resize_font_to_fit = true
+minimum_font_size = 7
+
+[node name="Timer" type="Timer" parent="." unique_id=852808953]
+wait_time = 60.0
+autostart = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=706395658]
+material = SubResource("ShaderMaterial_xyoju")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

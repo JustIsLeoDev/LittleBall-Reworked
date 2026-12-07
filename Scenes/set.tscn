@@ -6,7 +6,6 @@
 [node name="Set" type="Node2D" unique_id=513610166]
 process_mode = 3
 script = ExtResource("1_c7ffj")
-filter_time = null
 audit_interval = 5.14
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1914625973]
@@ -56,3 +55,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.22745098)
+
+[node name="Timer" type="Timer" parent="." unique_id=1399317449]
+wait_time = 300.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
