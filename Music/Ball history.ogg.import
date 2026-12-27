@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bey7g74ccp8hg"
+path="res://.godot/imported/Ball history.ogg-2672efd3ec74923d1fcb952a504364ca.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/Ball history.ogg"
+dest_files=["res://.godot/imported/Ball history.ogg-2672efd3ec74923d1fcb952a504364ca.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

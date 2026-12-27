@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cj80d5dqodbo0"
+path="res://.godot/imported/Uwa so amen.ogg-01a7abad8587d846dfa57b7ec4ccf010.oggvorbisstr"
+
+[deps]
+
+source_file="res://Music/Uwa so amen.ogg"
+dest_files=["res://.godot/imported/Uwa so amen.ogg-01a7abad8587d846dfa57b7ec4ccf010.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

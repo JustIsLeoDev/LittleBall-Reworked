@@ -89,6 +89,9 @@ func _on_quit_pressed() -> void:
 	visible = false
 	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
 	Points._cancel_level()
+	var death_scree_path = load("res://Scenes/deathscreen.tscn")
+	var Deathscreen = death_scree_path.instantiate()
+	get_tree().root.add_child(Deathscreen)
 	Deathscreen.reset()
 
 

@@ -29,12 +29,20 @@ var datos_canciones: Array[Array] = [ # [titulo, ruta_audio, album, bpm, rotable
 	[tr("s26"), "res://Music/s431.ogg", "", 185, true],
 	[tr("s27"), "res://Music/Littleball 1.ogg", "", 185, true],
 	[tr("s28"), "res://Music/menu213.mp3", "", 185, true],
-	[tr("s29"), "res://Music/menu anemoia.mp3", "", 185, true],
+	[tr("s29"), "res://Music/menu anemoia.mp3", "", 70, true],
 	[tr("s30"), "res://Music/menu littleball.ogg", "", 185, true],
 	[tr("s31"), "res://Music/idk12.ogg", "", 185, true],
 	[tr("s32"), "res://Music/liril bal dos.mp3", "", 185, true],
 	[tr("s33"), "res://Music/concepto final.ogg", "", 185, true],
+	[tr("s34"), "res://Music/Ball history.ogg", "", 185, true],
+	[tr("S35"), "res://Music/Uwa so amen.ogg", "res://Music/Albums/Undertale_Soundtrack_2015.svg", 170, false,Vector2(1.5,1.5)],
+	[tr("s36"), "res://Music/death theme.ogg", "", 100, true],
 ]
+var canciones_excluidas: Array[int] = [
+	1, 2, 8, 14, 17, 18, 21, 23, 25, 29, 32,35,36
+]
+
+var datos_canciones_seleccionables: Array[Array] = []
 
 var can_f4 = true
 var indice_lan: int = 0
@@ -129,6 +137,9 @@ var nickson: String = "JustIsLeonardoIsr"
 
 
 func _ready() -> void:
+	for i: int in range(datos_canciones.size()):
+		if not i in canciones_excluidas:
+			datos_canciones_seleccionables.append(datos_canciones[i])
 	load_levels()
 	load_config()
 
@@ -193,49 +204,55 @@ func load_config() -> void:
 		TranslationServer.set_locale("es")
 		indice_lan = 0
 
-var player_sprite_texture: Texture2D = preload("res://Sprites/145_sin_titulo_0000-06-39_20261022191242.png")
-var player_outline_texture: Texture2D = preload("res://Sprites/Bola.png")
-var player_sprite_rotation: float = 0.0
+@export var player_sprite_texture: Texture2D = preload("res://Sprites/145_sin_titulo_0000-06-39_20261022191242.png")#preload("res://Sprites/Skin.webp") #preload("res://Sprites/145_sin_titulo_0000-06-39_20261022191242.png")
+@export var player_outline_texture: Texture2D = preload("res://Sprites/Bola.png")
+@export var player_sprite_rotation: float = 0.0
 
-var player_squash_stretch_enabled: bool = true
-var player_fall_scale: Vector2 = Vector2(0.88, 1.12)
-var player_jump_scale: Vector2 = Vector2(0.82, 1.18)
-var player_jump_squash_scale: Vector2 = Vector2(1.25, 0.75)
-var player_dash_scale: Vector2 = Vector2(1.30, 0.70)
-var player_landing_scale: Vector2 = Vector2(1.35, 0.65)
+@export_group("Squash & Stretch")
+@export var player_squash_stretch_enabled: bool = true
+@export var player_fall_scale: Vector2 = Vector2(0.88, 1.12)
+@export var player_jump_scale: Vector2 = Vector2(0.82, 1.18)
+@export var player_jump_squash_scale: Vector2 = Vector2(1.25, 0.75)
+@export var player_dash_scale: Vector2 = Vector2(1.30, 0.70)
+@export var player_landing_scale: Vector2 = Vector2(1.35, 0.65)
 
-var player_squash_speed: float = 5.0
-var player_jump_stretch_speed: float = 4.0
-var player_jump_squash_speed: float = 8.0
-var player_landing_recovery_speed: float = 2.0
-var player_dash_squash_speed: float = 8.0
+@export_group("Squash & Stretch - Velocidades")
+@export var player_squash_speed: float = 5.0
+@export var player_jump_stretch_speed: float = 4.0
+@export var player_jump_squash_speed: float = 8.0
+@export var player_landing_recovery_speed: float = 2.0
+@export var player_dash_squash_speed: float = 8.0
 
-var player_jump_squash_duration: float = 0.12
-var player_landing_duration: float = 0.35
-var player_landing_velocity_scale: float = 0.0005
-var player_max_landing_squash: float = 1.5
+@export_group("Squash & Stretch - Duración")
+@export var player_jump_squash_duration: float = 0.12
+@export var player_landing_duration: float = 0.35
+@export var player_landing_velocity_scale: float = 0.0005
+@export var player_max_landing_squash: float = 1.5
 
-# Trail
-var player_rainbow_trail: bool = true
-var player_rainbow_speed: float = 0.5
-var player_target_scale: float = 64.0
-var player_trail_enabled: bool = true
+@export_group("Trail")
+@export var player_rainbow_trail: bool = true
+@export var player_rainbow_speed: float = 0.5
+@export var player_target_scale: float = 64.0
+@export var player_trail_enabled: bool = true
 var is_in_level = false
-var dificulty = "facil" #masoquista, facil, normal, dificil
-var player_trail_type: int = 1
-var player_trail_style: int = 0
+
+@export_enum("Masoquista", "Fácil", "Normal", "Difícil") var dificulty: String = "facil"
+
+@export_group("Trail - Configuración")
+@export var player_trail_type: int = 1
+@export var player_trail_style: int = 0
 var level_text
-var player_trail_length: int = 20
-var player_trail_spacing: float = 20.0
-var player_trail_min_alpha: float = 0.0
-var player_trail_min_scale: float = 0.35
-var player_trail_width: float = 12.0
-var player_trail_color: Color = Color(0.0, 1.0, 0.2)
-var player_trail_texture: Texture2D = null
-var player_trail_round_caps: bool = true
+@export var player_trail_length: int = 20
+@export var player_trail_spacing: float = 20.0
+@export_range(0.0, 1.0) var player_trail_min_alpha: float = 0.0
+@export var player_trail_min_scale: float = 0.35
+@export var player_trail_width: float = 12.0
+@export var player_trail_color: Color = Color(0.0, 1.0, 0.2)
+@export var player_trail_texture: Texture2D = null
+@export var player_trail_round_caps: bool = true
 
 
-
+var leo_checked_room = "res://Scenes/LeoChecked.tscn"
 
 
 

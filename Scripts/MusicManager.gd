@@ -1,6 +1,4 @@
-
 extends Node
-# Música personal 2D
 var reproductores_personales: Dictionary = {}
 var volumenes_personales: Dictionary = {}
 var buses_personales: Dictionary = {}
@@ -31,6 +29,7 @@ var player_siguiente: AudioStreamPlayer
 var tween_fade: Tween
 var album_tween: Tween
 var texto_tween: Tween
+var album_timer_tween: Tween
 
 var efecto_aparecer: FadeCharacter = FadeCharacter.new()
 var efecto_desaparecer: FadeCharacter = FadeCharacter.new()
@@ -42,8 +41,9 @@ var groups: Array[Array] = []
 @export var velocidad_rotacion: float = 0.8
 @export var bpm_referencia: float = 120.0
 @export var distancia_icono: float = 150.0
+@export var duracion_album_no_rotable: float = 5.0
+@export var album_default_path: String = "res://Music/Albums/default.svg"
 
-# Animación de salida del álbum.
 @export_group("Animación de salida")
 
 @export var tiempo_frenazo: float = 0.6
@@ -70,15 +70,17 @@ var groups: Array[Array] = []
 
 var album_offset_top: float = -40.0
 var album_offset_bottom: float = 0.0
+var album_escala_base: Vector2 = Vector2.ONE
+var album_escala_actual: Vector2 = Vector2.ONE
 
 var album_rotando: bool = false
 var album_actual: String = ""
 var bpm_actual: float = 120.0
 
-# Datos que conservamos para recuperar el álbum al quitar el mute.
 var ultimo_titulo: String = ""
 var ultimo_album_path: String = ""
 var ultimo_album_rotable: bool = true
+var ultimo_album_escala: Vector2 = Vector2.ONE
 var album_configurado: bool = false
 
 # Evita ejecutar la transición repetidamente.
@@ -86,6 +88,13 @@ var musica_silenciada: bool = false
 
 var texto_id: int = 0
 var texto_actual: String = ""
+var album_timer_id: int = 0
+
+var transicion_album_pendiente: bool = false
+var pendiente_album_path: String = ""
+var pendiente_album_rotable: bool = true
+var pendiente_album_titulo: String = ""
+var pendiente_album_escala: Vector2 = Vector2.ONE
 
 const VOLUMEN_SILENCIO_DB: float = -40.0
 
@@ -94,7 +103,6 @@ func _ready() -> void:
 	_configurar_album()
 	_configurar_texto()
 	_cargar_musica()
-	#_comprobar_grupos()
 
 	musica_silenciada = PauseMenu.is_music_muted()
 
@@ -102,19 +110,12 @@ func _ready() -> void:
 		player.bus = "Music"
 		player.volume_db = VOLUMEN_SILENCIO_DB
 		player.stop()
-
-	#if not music_player_1.finished.is_connected(_on_player_1_finished):
-	#	music_player_1.finished.connect(_on_player_1_finished)
-#
-	#if not music_player_2.finished.is_connected(_on_player_2_finished):
-	#	music_player_2.finished.connect(_on_player_2_finished)
-
 	player_actual = music_player_1
 	player_siguiente = music_player_2
 
 	PM.info_print("REPRODUCTORES: Inicial actual=" + player_actual.name + " | siguiente=" + player_siguiente.name)
 
-	var seleccion = randi_range(1, 100)
+	var seleccion: int = randi_range(1, 100)
 
 	if seleccion <= 25:
 		try_play_music_por_ruta(Global.datos_canciones[28][1])
@@ -126,15 +127,12 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_actualizar_volumenes_personales()
-	# Rotación del álbum.
 	if album_rotando and bpm_actual > 0.0 and bpm_referencia > 0.0:
 		var velocidad_actual: float = velocidad_rotacion * (bpm_actual / bpm_referencia)
 		Album_texture.rotation += velocidad_actual * delta
 
-	# Comprobar el estado del volumen.
 	var silenciada: bool = PauseMenu.is_music_muted()
 
-	# No hacer nada si el estado no ha cambiado.
 	if silenciada == musica_silenciada:
 		return
 
@@ -143,6 +141,8 @@ func _process(delta: float) -> void:
 	if silenciada:
 		PM.info_print("MÚSICA: Silenciada. Ocultando álbum.")
 
+		_limpiar_transicion_pendiente()
+		_cancelar_timer_album()
 		_ocultar_texto()
 
 		if album_en_pantalla and not album_saliendo:
@@ -158,7 +158,8 @@ func _process(delta: float) -> void:
 			album_entrar(
 				ultimo_album_path,
 				ultimo_album_rotable,
-				ultimo_titulo
+				ultimo_titulo,
+				ultimo_album_escala
 			)
 
 
@@ -188,7 +189,107 @@ func _configurar_album() -> void:
 	var texture_size: Vector2 = Album_texture.get_size()
 	var target_size: Vector2 = Vector2(40.0, 40.0)
 
-	Album_texture.scale = target_size / texture_size
+	if texture_size.x != 0.0 and texture_size.y != 0.0:
+		album_escala_base = target_size / texture_size
+	else:
+		album_escala_base = Vector2.ONE
+
+	Album_texture.scale = album_escala_base * album_escala_actual
+
+
+func _aplicar_escala_album(escala: Vector2) -> void:
+	if is_zero_approx(escala.x) or is_zero_approx(escala.y):
+		album_escala_actual = Vector2.ONE
+	else:
+		album_escala_actual = escala
+
+	Album_texture.scale = album_escala_base * album_escala_actual
+
+
+func _resolver_album_path(album_path: String) -> String:
+	var ruta_limpia: String = album_path.strip_edges()
+
+	if ruta_limpia != "" and ResourceLoader.exists(ruta_limpia):
+		var recurso: Resource = load(ruta_limpia)
+		if recurso is Texture2D:
+			return ruta_limpia
+
+	var ruta_default: String = album_default_path.strip_edges()
+	if ruta_default != "" and ResourceLoader.exists(ruta_default):
+		var recurso_default: Resource = load(ruta_default)
+		if recurso_default is Texture2D:
+			if ruta_limpia != "":
+				PM.info_print("ÁLBUM: No se encontró textura válida en '" + ruta_limpia + "'. Usando default de LittleBall.")
+			else:
+				PM.info_print("ÁLBUM: Canción sin álbum asignado. Usando default de LittleBall.")
+			return ruta_default
+
+	PM.error_print("ÁLBUM: Ni la textura '" + ruta_limpia + "' ni el default '" + ruta_default + "' son válidos.")
+	return ""
+
+
+func _cargar_textura_album(album_path: String) -> Texture2D:
+	var ruta_resuelta: String = _resolver_album_path(album_path)
+	if ruta_resuelta.is_empty():
+		return null
+
+	var textura: Resource = load(ruta_resuelta)
+	if textura is Texture2D:
+		return textura as Texture2D
+
+	return null
+
+
+func _limpiar_transicion_pendiente() -> void:
+	transicion_album_pendiente = false
+	pendiente_album_path = ""
+	pendiente_album_rotable = true
+	pendiente_album_titulo = ""
+	pendiente_album_escala = Vector2.ONE
+
+
+func _programar_transicion_album(
+	album_path: String,
+	rotable: bool,
+	song_title: String,
+	escala: Vector2
+) -> void:
+	transicion_album_pendiente = true
+	pendiente_album_path = album_path
+	pendiente_album_rotable = rotable
+	pendiente_album_titulo = song_title
+	pendiente_album_escala = escala
+
+
+func _cancelar_timer_album() -> void:
+	album_timer_id += 1
+
+	if album_timer_tween and album_timer_tween.is_running():
+		album_timer_tween.kill()
+
+	album_timer_tween = null
+
+
+func _programar_salida_album(rotable: bool) -> void:
+	_cancelar_timer_album()
+
+	if rotable or PauseMenu.is_music_muted():
+		return
+
+	var id_actual: int = album_timer_id
+	album_timer_tween = create_tween()
+	album_timer_tween.tween_interval(duracion_album_no_rotable)
+	album_timer_tween.tween_callback(func() -> void:
+		if id_actual != album_timer_id:
+			return
+
+		album_timer_tween = null
+
+		if not PauseMenu.is_music_muted() and album_en_pantalla and not album_saliendo:
+			PM.info_print("ÁLBUM: Tiempo visible finalizado para carátula no rotativa. Saliendo.")
+			album_salir()
+	)
+
 
 func _configurar_texto() -> void:
 	efecto_aparecer.bbcode = "fadein"
@@ -233,37 +334,6 @@ func _cargar_musica() -> void:
 	dir.list_dir_end()
 	PM.satisfactory_print("Canciones cargadas: " + str(canciones.size()))
 
-
-#func _comprobar_grupos() -> void:
-#	for numero_grupo: int in range(groups.size()):
-#		var grupo: Array = groups[numero_grupo]
-#		var duracion_mayor: float = 0.0
-#		var duracion_menor: float = INF
-#		var audio_mayor: AudioStream = null
-#		var audio_menor: AudioStream = null
-#
-#		for audio: AudioStream in grupo:
-#			if audio == null:
-#				continue
-#
-#			var duracion: float = audio.get_length()
-#
-#			if duracion > duracion_mayor:
-#				duracion_mayor = duracion
-#				audio_mayor = audio
-#
-#			if duracion < duracion_menor:
-#				duracion_menor = duracion
-#				audio_menor = audio
-#
-#		if is_equal_approx(duracion_mayor, duracion_menor):
-#			PM.satisfactory_print("Grupo " + str(numero_grupo) + ": OK")
-#		else:
-#			PM.error_print("Grupo " + str(numero_grupo) + ":")
-#			PM.error_print("  Más largo: " + str(audio_mayor) + " → " + str(duracion_mayor) + " segundos")
-#			PM.error_print("  Más corto: " + str(audio_menor) + " → " + str(duracion_menor) + " segundos")
-
-
 func get_music_path(audio: AudioStream) -> String:
 	return str(rutas_por_cancion.get(audio, ""))
 
@@ -273,7 +343,8 @@ func play_music(
 	album_path: String = "",
 	rotable: bool = true,
 	song_title: String = "PlaceHolder",
-	bpm: float = 120.0
+	bpm: float = 120.0,
+	escala: Vector2 = Vector2.ONE
 ) -> void:
 	if nueva_cancion == null:
 		PM.error_print("No se encontró la canción")
@@ -287,21 +358,30 @@ func play_music(
 
 	bpm_actual = maxf(bpm, 0.0)
 
+	var album_resuelto: String = _resolver_album_path(album_path)
+	var titulo_final: String = song_title if not song_title.strip_edges().is_empty() else "LittleBall"
+	var escala_final: Vector2 = escala if (not is_zero_approx(escala.x) and not is_zero_approx(escala.y)) else Vector2.ONE
+
+	_cancelar_timer_album()
+	_limpiar_transicion_pendiente()
 	_ocultar_texto()
 
 	if tween_fade and tween_fade.is_running():
 		tween_fade.kill()
 
-	var cambiar_album: bool = album_actual != album_path and album_path != ""
+	var cambiar_album: bool = album_actual != album_resuelto
+	var cambio_rotable_a_no_rotable: bool = album_configurado and ultimo_album_rotable and not rotable
+	var necesita_bajar_antes: bool = (cambiar_album or cambio_rotable_a_no_rotable) and not _album_esta_oculto()
 
 	PM.info_print("REPRODUCCIÓN: Solicitud: " + nueva_cancion.resource_path)
-	PM.info_print("REPRODUCCIÓN: Álbum='" + album_path + "' | Título='" + song_title + "'")
+	PM.info_print("REPRODUCCIÓN: Álbum='" + album_resuelto + "' | Título='" + titulo_final + "' | Rotable=" + str(rotable) + " | Escala=" + str(escala_final))
 
 	if not player_actual.playing and player_siguiente.playing:
 		PM.info_print("REPRODUCCIÓN: Corrigiendo referencias de reproductores.")
 		_intercambiar_reproductores()
 
-	if cambiar_album and not _album_esta_oculto():
+	if necesita_bajar_antes:
+		_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final)
 		album_salir()
 
 	player_siguiente.stop()
@@ -338,13 +418,22 @@ func play_music(
 			player_actual.stop()
 			_intercambiar_reproductores()
 
-			if cambiar_album:
-				album_entrar(album_path, rotable, song_title)
+			if necesita_bajar_antes:
+				if album_saliendo:
+					_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final)
+				else:
+					album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+			elif cambiar_album or cambio_rotable_a_no_rotable or not album_en_pantalla:
+				album_entrar(album_resuelto, rotable, titulo_final, escala_final)
 			else:
-				ultimo_titulo = song_title
+				ultimo_titulo = titulo_final
 				ultimo_album_rotable = rotable
+				ultimo_album_escala = escala_final
+				_aplicar_escala_album(escala_final)
 				album_rotando = rotable and bpm_actual > 0.0
-				_mostrar_texto(song_title)
+				_mostrar_texto(titulo_final)
+				if album_en_pantalla and not album_saliendo:
+					_programar_salida_album(rotable)
 		)
 
 	else:
@@ -361,13 +450,20 @@ func play_music(
 			fade_time
 		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-		if cambiar_album or album_actual == "":
-			album_entrar(album_path, rotable, song_title)
+		if necesita_bajar_antes:
+			if not album_saliendo:
+				album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+		elif cambiar_album or cambio_rotable_a_no_rotable or album_actual == "" or not album_en_pantalla:
+			album_entrar(album_resuelto, rotable, titulo_final, escala_final)
 		else:
-			ultimo_titulo = song_title
+			ultimo_titulo = titulo_final
 			ultimo_album_rotable = rotable
+			ultimo_album_escala = escala_final
+			_aplicar_escala_album(escala_final)
 			album_rotando = rotable and bpm_actual > 0.0
-			_mostrar_texto(song_title)
+			_mostrar_texto(titulo_final)
+			if album_en_pantalla and not album_saliendo:
+				_programar_salida_album(rotable)
 
 
 func try_play_music(
@@ -375,49 +471,88 @@ func try_play_music(
 	album_path: String = "",
 	rotable: bool = true,
 	song_title: String = "PlaceHolder",
-	bpm: float = 120.0
+	bpm: float = 120.0,
+	escala: Vector2 = Vector2.ONE
 ) -> void:
 	if Global.music_bypass:
 		return
 
-	play_music(nueva_cancion, album_path, rotable, song_title, bpm)
+	play_music(nueva_cancion, album_path, rotable, song_title, bpm, escala)
 
 
 func try_play_music_por_ruta(ruta: String, desde_player: bool = false) -> void:
 	if Global.music_bypass and not desde_player:
 		return
 
+	if ruta.strip_edges().is_empty():
+		PM.error_print("Ruta de canción vacía.")
+		return
+
 	for datos: Array in Global.datos_canciones:
-		if datos.size() < 5:
+		if datos.size() < 2 or not (datos[1] is String):
 			continue
 
 		if str(datos[1]) == ruta:
-			var titulo: String = str(datos[0])
-			var album: String = str(datos[2])
-			var bpm: float = float(datos[3])
-			var rotable: bool = bool(datos[4])
-			var cancion: AudioStream = load(ruta)
+			var titulo: String = str(datos[0]).strip_edges() if datos.size() >= 1 and datos[0] != null else ""
+			if titulo.is_empty():
+				titulo = "LittleBall"
 
-			if cancion == null:
-				PM.error_print("No se pudo cargar: " + ruta)
+			var album: String = ""
+			if datos.size() >= 3 and datos[2] != null:
+				album = str(datos[2])
+
+			var bpm: float = 120.0
+			if datos.size() >= 4 and (datos[3] is float or datos[3] is int):
+				bpm = maxf(float(datos[3]), 0.0)
+
+			var rotable: bool = true
+			if datos.size() >= 5 and datos[4] is bool:
+				rotable = bool(datos[4])
+
+			var escala: Vector2 = Vector2.ONE
+			if datos.size() >= 6 and datos[5] is Vector2:
+				var vec_escala: Vector2 = datos[5]
+				if not is_zero_approx(vec_escala.x) and not is_zero_approx(vec_escala.y):
+					escala = vec_escala
+
+			if not ResourceLoader.exists(ruta):
+				PM.error_print("No existe el archivo de audio: " + ruta)
 				return
 
-			play_music(cancion, album, rotable, titulo, bpm)
+			var recurso_audio: Resource = load(ruta)
+			if not (recurso_audio is AudioStream):
+				PM.error_print("El recurso no es un AudioStream válido: " + ruta)
+				return
+
+			play_music(recurso_audio as AudioStream, album, rotable, titulo, bpm, escala)
 			return
 
 	PM.error_print("Canción no registrada en Global: " + ruta)
 
 
-func album_entrar(album_path: String, rotable: bool, song_title: String) -> void:
-	# Guardar siempre los datos del último álbum.
-	ultimo_album_path = album_path
+func album_entrar(
+	album_path: String,
+	rotable: bool,
+	song_title: String,
+	escala: Vector2 = Vector2.ONE
+) -> void:
+
+	_cancelar_timer_album()
+	_limpiar_transicion_pendiente()
+
+	var album_resuelto: String = _resolver_album_path(album_path)
+	var titulo_final: String = song_title if not song_title.strip_edges().is_empty() else "LittleBall"
+
+	ultimo_album_path = album_resuelto
 	ultimo_album_rotable = rotable
-	ultimo_titulo = song_title
+	ultimo_titulo = titulo_final
+	ultimo_album_escala = escala
 	album_configurado = true
 
-	album_actual = album_path
+	album_actual = album_resuelto
+	_aplicar_escala_album(escala)
 
-	# Si está muteado, conservar los datos pero no mostrar el álbum.
+
 	if PauseMenu.is_music_muted():
 		album_saliendo = false
 		album_en_pantalla = false
@@ -431,21 +566,18 @@ func album_entrar(album_path: String, rotable: bool, song_title: String) -> void
 
 		return
 
-	# Cancelar una posible animación de salida.
 	album_saliendo = false
 
 	if album_tween and album_tween.is_running():
 		album_tween.kill()
 
-	if album_path != "" and ResourceLoader.exists(album_path):
-		var nueva_textura: Texture2D = load(album_path)
-
-		if nueva_textura != null:
-			Album_texture.texture = nueva_textura
+	var nueva_textura: Texture2D = _cargar_textura_album(album_resuelto)
+	if nueva_textura != null:
+		Album_texture.texture = nueva_textura
 
 	album_en_pantalla = true
 
-	PM.satisfactory_print("ÁLBUM: Entrada iniciada. Ruta='" + album_path + "'")
+	PM.satisfactory_print("ÁLBUM: Entrada iniciada. Ruta='" + album_resuelto + "' | Rotable=" + str(rotable) + " | Escala=" + str(album_escala_actual))
 
 	album_rotando = false
 	Album_texture.rotation = 0.0
@@ -471,11 +603,14 @@ func album_entrar(album_path: String, rotable: bool, song_title: String) -> void
 
 	album_tween.chain().tween_callback(func() -> void:
 		album_rotando = rotable and bpm_actual > 0.0
-		_mostrar_texto(song_title)
+		_mostrar_texto(titulo_final)
+		_programar_salida_album(rotable)
 	)
 
 
 func album_salir() -> void:
+	_cancelar_timer_album()
+
 	if album_saliendo:
 		PM.error_print("ÁLBUM: Ya está saliendo.")
 		return
@@ -503,7 +638,6 @@ func album_salir() -> void:
 
 	album_tween = create_tween()
 
-	# 1. Frenazo.
 	album_tween.tween_method(
 		Callable(self, "_animar_frenazo").bind(
 			rotacion_inicial,
@@ -514,7 +648,7 @@ func album_salir() -> void:
 		tiempo_frenazo
 	).set_trans(Tween.TRANS_LINEAR)
 
-	# 2. Impulso.
+
 	var rotacion_impulso: float = (
 		rotacion_inicial
 		+ sentido_giro * deg_to_rad(angulo_impulso)
@@ -531,7 +665,7 @@ func album_salir() -> void:
 		tiempo_impulso
 	).set_trans(Tween.TRANS_LINEAR)
 
-	# 3. Regreso.
+
 	album_tween.tween_property(
 		Album_texture,
 		"rotation",
@@ -539,7 +673,7 @@ func album_salir() -> void:
 		tiempo_regreso
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	# 4. Estabilización.
+
 	album_tween.tween_method(
 		Callable(self, "_animar_estabilizacion").bind(
 			deg_to_rad(angulo_estabilizacion)
@@ -548,8 +682,6 @@ func album_salir() -> void:
 		tiempo_estabilizacion,
 		tiempo_estabilizacion
 	).set_trans(Tween.TRANS_LINEAR)
-
-	# 5. Bajar el icono.
 	album_tween.tween_property(
 		Album_texture,
 		"offset_top",
@@ -563,17 +695,19 @@ func album_salir() -> void:
 		album_offset_bottom + distancia_icono,
 		tiempo_bajada
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-
-	# 6. Finalizar.
 	album_tween.tween_callback(func() -> void:
 		album_saliendo = false
 		album_en_pantalla = false
 
-		# IMPORTANTE:
-		# No borrar album_actual ni los datos guardados.
-		# Se necesitan para recuperar el álbum al quitar el mute.
-
 		PM.satisfactory_print("ÁLBUM: Icono escondido. Salida completada.")
+
+		if transicion_album_pendiente and not PauseMenu.is_music_muted():
+			var next_path: String = pendiente_album_path
+			var next_rotable: bool = pendiente_album_rotable
+			var next_titulo: String = pendiente_album_titulo
+			var next_escala: Vector2 = pendiente_album_escala
+			_limpiar_transicion_pendiente()
+			album_entrar(next_path, next_rotable, next_titulo, next_escala)
 	)
 
 
@@ -706,6 +840,9 @@ func _album_esta_oculto() -> bool:
 
 
 func stop_music() -> void:
+	_limpiar_transicion_pendiente()
+	_cancelar_timer_album()
+
 	if tween_fade and tween_fade.is_running():
 		tween_fade.kill()
 
@@ -793,10 +930,6 @@ func _debug_reproductor(player: AudioStreamPlayer) -> void:
 		+ " | Posición: " + str(snappedf(posicion, 0.01))
 		+ " / " + str(duracion)
 	)
-# =========================================================
-# MÚSICA PERSONAL 2D
-# =========================================================
-
 func play_personal_music(
 	nueva_cancion: AudioStream,
 	radio: Node2D,
@@ -813,8 +946,6 @@ func play_personal_music(
 		return
 
 	var reproductor: AudioStreamPlayer2D
-
-	# Buscar un reproductor existente para esta radio.
 	if reproductores_personales.has(radio):
 		reproductor = reproductores_personales[radio]
 
@@ -823,8 +954,6 @@ func play_personal_music(
 			reproductores_personales.erase(radio)
 			volumenes_personales.erase(radio)
 			reproductor = null
-
-	# Crear uno nuevo si no existe.
 	if reproductor == null:
 		reproductor = AudioStreamPlayer2D.new()
 		reproductor.name = "PersonalMusicPlayer"
@@ -848,25 +977,17 @@ func play_personal_music(
 				_on_personal_radio_exit.bind(radio),
 				CONNECT_ONE_SHOT
 			)
-
-	# Configurar distancia.
 	reproductor.max_distance = (
 		distancia if distancia > 0.0 else distancia_personal
 	)
-
-	# Configurar volumen.
 	var volumen_final: float = (
 		volumen_db if volumen_db != -999.0 else volumen_personal_db
 	)
-
 	volumenes_personales[radio] = volumen_final
-
 	if PauseMenu.is_music_muted():
 		reproductor.volume_db = VOLUMEN_SILENCIO_DB
 	else:
 		reproductor.volume_db = volumen_final
-
-	# Reproducir.
 	reproductor.stream = nueva_cancion
 	reproductor.play()
 
@@ -874,24 +995,18 @@ func play_personal_music(
 		"MÚSICA PERSONAL: Reproduciendo "
 		+ nueva_cancion.resource_path
 	)
-
-
 func play_personal_music_por_ruta(
 	ruta: String,
 	radio: Node2D,
 	distancia: float = -1.0,
 	volumen_db: float = -999.0
 ) -> void:
-
 	if Global.music_bypass:
 		return
-
 	var cancion: AudioStream = load(ruta)
-
 	if cancion == null:
 		PM.error_print("MÚSICA PERSONAL: No se pudo cargar " + ruta)
 		return
-
 	play_personal_music(
 		cancion,
 		radio,
@@ -914,19 +1029,15 @@ func stop_personal_music(radio: Node2D) -> void:
 	_retirar_bus_personal(radio)
 	reproductores_personales.erase(radio)
 	volumenes_personales.erase(radio)
-
 	PM.info_print("MÚSICA PERSONAL: Radio detenida y bus eliminado.")
 
 
 func stop_all_personal_music() -> void:
-
 	for radio: Node2D in reproductores_personales.keys():
 		stop_personal_music(radio)
 
 
 func _on_personal_radio_exit(radio: Node2D) -> void:
-
-	# El reproductor es hijo de la radio y se libera con ella.
 	_retirar_bus_personal(radio)
 	reproductores_personales.erase(radio)
 	volumenes_personales.erase(radio)
@@ -951,10 +1062,6 @@ func _actualizar_volumenes_personales() -> void:
 		reproductor.volume_db = (
 			VOLUMEN_SILENCIO_DB if silenciada else volumen
 		)
-# =========================================================
-# PITCH SHIFT INDIVIDUAL POR RADIO
-# =========================================================
-
 func _crear_bus_personal(radio: Node2D) -> String:
 	if AudioServer.get_bus_index("Music") == -1:
 		PM.error_print("MÚSICA PERSONAL: No existe el bus 'Music'.")
@@ -1009,6 +1116,4 @@ func set_personal_pitch(
 	var efecto: AudioEffectPitchShift = efectos_pitch_personales[radio]
 	if not is_instance_valid(efecto):
 		return
-
-	# Pitch shifting conserva la velocidad y duración de reproducción.
 	efecto.pitch_scale = clampf(nuevo_pitch, 0.5, 2.0)

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Littleball"
 config/description="Littleball"
-run/main_scene="uid://bj4hhnycrx62o"
+run/main_scene="uid://cfqtahe3rh1o0"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/image="uid://duwppsgjo1yyv"
@@ -29,7 +29,7 @@ PM="*uid://4eiwccm4r634"
 Global="*uid://bqh77vjo2fa6a"
 PauseMenu="*uid://c6qhj8b1bn44x"
 RoomSelectorDebug="*uid://ctxlerlv30l32"
-Deathscreen="*uid://d35fut3vchjla"
+Deathscreen="uid://d35fut3vchjla"
 Set="*uid://cg1l2q07aicja"
 SongSelector="*uid://3s80ewo5m055"
 Transition="*uid://o8cty07j6vkf"
@@ -55,7 +55,7 @@ window/size/sharp_corners=true
 window/size/maximize_disabled=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/vsync/vsync_mode=2
+window/vsync/vsync_mode=0
 
 [dotnet]
 
@@ -1009,6 +1009,5 @@ locale/translations=PackedStringArray("res://traductions/traduction.en.translati
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 viewport/hdr_2d=true

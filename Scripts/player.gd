@@ -1370,12 +1370,15 @@ func die() -> void:
 
 	change_state(PlayerState.DEAD)
 
-	$GPUParticles2D.emitting = true
+	#$GPUParticles2D.emitting = true
 
 	await get_tree().create_timer(0.5).timeout
 
 	Global.muertes += 1
 	visible = false
+	var death_scree_path = load("res://Scenes/deathscreen.tscn")
+	var Deathscreen = death_scree_path.instantiate()
+	get_tree().root.add_child(Deathscreen)
 	Deathscreen._toggle()
 
 func play_jump() -> void:

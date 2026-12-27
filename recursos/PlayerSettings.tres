@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bj1a0em43l10y"]
+
+[ext_resource type="Texture2D" uid="uid://bvjm2rk8wv2gj" path="res://Sprites/Bola.png" id="1_gctg6"]
+[ext_resource type="Texture2D" uid="uid://bvw2uaf507mri" path="res://Sprites/littleball2.png" id="2_w5g7t"]
+[ext_resource type="Script" uid="uid://bqh77vjo2fa6a" path="res://Scripts/global.gd" id="3_hdhwy"]
+
+[resource]
+script = ExtResource("3_hdhwy")
+player_sprite_texture = ExtResource("2_w5g7t")

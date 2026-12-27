@@ -1,0 +1,3 @@
+id,personaje,text_key,siguiente
+INTRO_001,bolita,DIALOG_INTRO_001,INTRO_002
+INTRO_002,amigo,DIALOG_INTRO_002,END

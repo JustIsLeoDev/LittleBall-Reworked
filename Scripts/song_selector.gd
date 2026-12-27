@@ -17,7 +17,9 @@ func _ready() -> void:
 
 
 func _cargar_lista_canciones() -> void:
-	for datos: Array in Global.datos_canciones:
+	var lista: Array = Global.datos_canciones if OS.is_debug_build() else Global.datos_canciones_seleccionables
+
+	for datos: Array in lista:
 		if datos.size() < 5:
 			PM.error_print("Datos incompletos en una canción")
 			continue

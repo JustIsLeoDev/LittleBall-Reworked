@@ -25,37 +25,42 @@ BUTTONPAUSECANVASQUIT,Quitar,Quit
 LABELPAUSECANVASMUSIC,Musica,Music
 LABELPAUSECANVASSFX,SFX,SFX
 LABELPOINTSMUERTES,Muertes,Trys
-s0,Bolita,Bolita
-s1,Génesis,Genesis
-s2,Motivación heroica,Heroic Motivation
-s3,LittleBall escenario 6,LittleBall Stage 6
-s4,S13,S13
-s5,S13 (S20),S13 (S20)
-s6,S3_1,S3_1
-s7,S67,S67
-s8,Escenario 5,Stage 5
-s9,Escenario 5 (Reverb),Stage 5 (Reverb)
-s10,Ya me cansé de hacer canciones para la bolita,I'm Tired of Making Songs for the Little Ball
-s11,Tono 1,Tone 1
-s12,Bolita 2,Bolita 2
+s0,[color=#FFD700]Bolita[/color],[color=#FFD700]Bolita[/color]
+s1,[color=#A8D8FF]Génesis[/color],[color=#A8D8FF]Genesis[/color]
+s2,[color=#FF6B35]Motivación heroica[/color],[color=#FF6B35]Heroic Motivation[/color]
+s3,[color=#70D6FF]LittleBall escenario 6[/color],[color=#70D6FF]LittleBall Stage 6[/color]
+s4,[color=#B76E79]S13[/color],[color=#B76E79]S13[/color]
+s5,[color=#D98C9B]S13 (S20)[/color],[color=#D98C9B]S13 (S20)[/color]
+s6,[color=#8CBBE8]S3_1[/color],[color=#8CBBE8]S3_1[/color]
+s7,[color=#A855F7]S67[/color],[color=#A855F7]S67[/color]
+s8,[color=#72D6A0]Escenario 5[/color],[color=#72D6A0]Stage 5[/color]
+s9,[color=#72AFA0]Escenario 5 (Reverb)[/color],[color=#72AFA0]Stage 5 (Reverb)[/color]
+s10,[color=#D9A7FF]Ya me cansé de hacer canciones para la bolita[/color],[color=#D9A7FF]I'm Tired of Making Songs for the Little Ball[/color]
+s11,[color=#FFB347]Tono 1[/color],[color=#FFB347]Tone 1[/color]
+s12,[color=#FFE066]Bolita 2[/color],[color=#FFE066]Bolita 2[/color]
 s13,[color=#55B8FF]canción[/color] [color=#E53935]jefe final[/color] [color=#FFD700]bolita[/color] [color=#B76E79]meme[/color] [color=#C68A45]canela[/color] [color=#A855F7]miedo[/color],[color=#55B8FF]song[/color] [color=#E53935]final boss[/color] [color=#FFD700]little ball[/color] [color=#B76E79]meme[/color] [color=#C68A45]cinnamon[/color] [color=#A855F7]fear[/color]
-s14,Jkhglig,Jkhglig
-s15,LittleBall,LittleBall
-s16,LittleBall 2,LittleBall 2
-s17,No que no,What Now
-s18,Pe causa,Pe causa
-s19,Póngase pilas, mijo,Get It Together, Son
-s20,S11,S11
-s21,La canción que más odio,The Song I Hate the Most
-s22,S1222,S1222
-s23,Silencio,Silent
-s24,Escenario 7,Stage 7
-s25,Génesis 2,Genesis 2
-s26,S431,S431
-s27,He estado haciendo esta canción con sordera severa y sin aparato auditivo,I've Been Making This Song With Severe Hearing Loss and Without My Hearing Aid
-s28,Menú (Bolita),Menu (Bolita)
-s29,Menú (Anemoia),Menu (Anemoia)
-s30,Menú (LittleBall),Menu (LittleBall)
-s31,Jefe 1,Boss 1
-s32,Liril Bal Dos,Liril Bal Dos
-s33,concepto final, final concept
+s14,[color=#AAAAAA]Jkhglig[/color],[color=#AAAAAA]Jkhglig[/color]
+s15,[color=#FFD700]LittleBall[/color],[color=#FFD700]LittleBall[/color]
+s16,[color=#FFAA55]LittleBall 2[/color],[color=#FFAA55]LittleBall 2[/color]
+s17,[color=#F08080]No que no[/color],[color=#F08080]What Now[/color]
+s18,[color=#C68A45]Pe causa[/color],[color=#C68A45]Pe causa[/color]
+s19,[color=#FF8C42]Póngase pilas, mijo[/color],[color=#FF8C42]Get It Together, Son[/color]
+s20,[color=#B76E79]S11[/color],[color=#B76E79]S11[/color]
+s21,[color=#8B5A9F]La canción que más odio[/color],[color=#8B5A9F]The Song I Hate the Most[/color]
+s22,[color=#4D96FF]S1222[/color],[color=#4D96FF]S1222[/color]
+s23,[color=#A0A0A0]Silencio[/color],[color=#A0A0A0]Silent[/color]
+s24,[color=#48C9B0]Escenario 7[/color],[color=#48C9B0]Stage 7[/color]
+s25,[color=#B8E0FF]Génesis 2[/color],[color=#B8E0FF]Genesis 2[/color]
+s26,[color=#7B68EE]S431[/color],[color=#7B68EE]S431[/color]
+s27,[color=#708090]He estado haciendo esta canción con sordera severa y sin aparato auditivo[/color],[color=#708090]I've Been Making This Song With Severe Hearing Loss and Without My Hearing Aid[/color]
+s28,[color=#FFD700]Menú (Bolita)[/color],[color=#FFD700]Menu (Bolita)[/color]
+s29,[color=#A855F7]Menú (Anemoia)[/color],[color=#A855F7]Menu (Anemoia)[/color]
+s30,[color=#55B8FF]Menú (LittleBall)[/color],[color=#55B8FF]Menu (LittleBall)[/color]
+s31,[color=#E53935]Jefe 1[/color],[color=#E53935]Boss 1[/color]
+s32,[color=#C68A45]Liril Bal Dos[/color],[color=#C68A45]Liril Bal Dos[/color]
+s33,[color=#FF6B6B]concepto final[/color],[color=#FF6B6B]final concept[/color]
+s34,[color=#FFD700]¡La flipante molona y requetechula historia de la pelotita saltarina más guay de todo el universo![/color],[color=#FFD700]Ball history[/color]
+s35,"Memorias Incompletas de un Martes que Nunca Debió Existir, o la Extraordinariamente Larga, Innecesariamente Complicada, Filosóficamente Cuestionable y Musicalmente Injustificada Historia de Cómo Terminé Persiguiendo una Sombra que Creía Conocer Desde Antes de Haber Nacido, Atravesando Siete Dimensiones, Tres Universos Paralelos, Catorce Estaciones de Tren Abandonadas, Dos Centros Comerciales Cerrados por Remodelación, una Ciudad que Desapareció de Todos los Mapas, el Recuerdo de una Conversación que Probablemente Nunca Ocurrió y un Pasillo Particularmente Largo en el que una Máquina Expendedora Seguía Vendiendo Refrescos a Pesos de 1998, Mientras Intentaba Descubrir por Qué Demonios la Música Seguía Sonando Incluso Después de Desconectar los Altavoces, Apagar la Computadora, Desenchufar la Electricidad y Recordar que Técnicamente Nunca Había Encendido Nada, Todo Esto Antes de las 6:47 de una Tarde que, Según los Registros Oficiales, Jamás Llegó a Suceder","asd"
+
+DIALOG_INTRO_001,Hola...,Hello...
+DIALOG_INTRO_002,¿Cómo estás?,How are you?

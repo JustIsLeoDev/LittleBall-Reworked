@@ -18,8 +18,7 @@ damping = 0.7
 wet = 0.15
 
 [resource]
-bus/0/volume_db = -3.540503
-bus/0/send = &"Radio"
+bus/0/volume_db = 0.2005806
 bus/1/name = &"Drug"
 bus/1/solo = false
 bus/1/mute = false

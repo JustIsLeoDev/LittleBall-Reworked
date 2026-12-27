@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c2gbkiqgs2cy6"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2027847120]
+
+[node name="WebView" type="WebView" parent="." unique_id=1945703341]
+url = "https://draw.chat/dc2g30262ea5r5km2pnwmpx1d41f1d@JustIsLeo:d5dc85ff09589e893d5977a24633aeeb"
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

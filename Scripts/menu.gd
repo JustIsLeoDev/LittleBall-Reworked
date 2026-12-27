@@ -2,10 +2,12 @@ extends CanvasLayer
 @export var texture_rect: TextureRect
 
 @onready var language_selector: OptionButton = $Control2/OptionButton
+@export var objetis : Array[Node]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	texture_rect.texture = preload("res://Sprites/littleball2 - copia.png")
-	$Control/Label.text = "Version: " + str(Global.version)
+	respirar_sprite(objetis)
+	texture_rect.texture = Global.player_sprite_texture#preload("res://Sprites/littleball2 - copia.png")
+	$Control/VBoxContainer/Label.text = "Version: " + str(Global.version)
 	Global.can_pause = false
 	Global.pause = false
 	Global.can_reset = false
@@ -19,6 +21,7 @@ func _ready() -> void:
     "LittleBall"
 )
 	language_selector.select(Global.indice_lan)
+	$Control/VBoxContainer/Label2.text = "Build: " + str(PM.session_number)
 	pass # Replace with function body.
 
 
@@ -53,8 +56,59 @@ func _process(delta: float) -> void:
 		texture_rect.texture = preload("res://Sprites/bolaog1.png")
 		$ColorRect.visible = true
 		$Control2/Control4.visible = false
+		$Control2/TextureRect2.visible = false
+		$Control2/TextureRect.visible = false
+
+		$Control/TextureRect.visible =false
+	if Global.state_event_OG1 == 100:
+		$ColorRect.visible = false
+		$Control2/Control4.visible = false
+		$Control2/TextureRect2.visible = false
+		$Control2/TextureRect.visible = false
+		$Control/RichTextLabel.visible = false
+		$Control/TextureRect2.visible = true
+		$Control/Control/TextureRect.visible = false
+		$Control/TextureRect.visible =false
 		MusicManager.try_play_music_por_ruta(Global.datos_canciones[13][1])
 	elif Global.state_event_OG1 == 2:
 		texture_rect.texture = preload("res://Sprites/bolaog2.png")
 	Global.player_sprite_texture = texture_rect.texture
 	delta = delta
+func respirar_sprite(objetos: Array[Node]) -> void:
+	for objeto in objetos:
+		var escala_original: Vector3
+		var propiedad: NodePath  = "scale"
+
+		if objeto is Node3D:
+			escala_original = objeto.scale
+
+		elif objeto is Node2D or objeto is Control:
+			escala_original = Vector3(objeto.scale.x, objeto.scale.y, 1.0)
+
+		else:
+			continue
+
+		var escala_inhalar := escala_original * Vector3(0.9, 1.1, 1.0)
+		var escala_exhalar := escala_original * Vector3(1.1, 0.9, 1.0)
+
+		var tween := objeto.create_tween()
+		tween.set_loops()
+
+		if objeto is Node3D:
+			tween.tween_property(objeto, propiedad, escala_inhalar, 1.5)
+		else:
+			tween.tween_property(objeto, propiedad, Vector2(escala_inhalar.x, escala_inhalar.y), 1.5)
+
+		tween.tween_property(
+			objeto,
+			propiedad,
+			Vector2(escala_exhalar.x, escala_exhalar.y) if not objeto is Node3D else escala_exhalar,
+			3.0
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+		tween.tween_property(
+			objeto,
+			propiedad,
+			Vector2(escala_inhalar.x, escala_inhalar.y) if not objeto is Node3D else escala_inhalar,
+			3.0
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

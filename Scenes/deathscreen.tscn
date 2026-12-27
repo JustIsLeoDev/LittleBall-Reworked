@@ -5,7 +5,6 @@
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1097893720]
 layer = 0
-visible = false
 script = ExtResource("1_3anfm")
 
 [node name="Control2" type="Control" parent="." unique_id=1547700620]

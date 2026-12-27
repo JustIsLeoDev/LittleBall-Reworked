@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://2sby7jtg5bgk"
+
+[deps]
+
+files=["res://traductions/Dialogs.personaje.translation", "res://traductions/Dialogs.text.translation", "res://traductions/Dialogs.siguiente.translation"]
+
+source_file="res://traductions/Dialogs.csv"
+dest_files=["res://traductions/Dialogs.personaje.translation", "res://traductions/Dialogs.text.translation", "res://traductions/Dialogs.siguiente.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

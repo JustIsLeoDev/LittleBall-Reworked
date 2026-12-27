@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://6e0t3ust45vc"]
+
+[ext_resource type="Script" uid="uid://ddm8c7lkvv47c" path="res://Scripts/leo_checked.gd" id="1_sfq4v"]
+[ext_resource type="Texture2D" uid="uid://ccekxfyewypte" path="res://Sprites/leo neutro.png" id="2_wh8h0"]
+
+[node name="LeoChecked" type="Node2D" unique_id=1592175118]
+script = ExtResource("1_sfq4v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1917989096]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1177717661]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1908203244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(320, 240)
+mouse_filter = 2
+texture = ExtResource("2_wh8h0")
+expand_mode = 1
+stretch_mode = 5

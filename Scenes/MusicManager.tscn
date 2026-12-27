@@ -10,6 +10,7 @@ default_font = ExtResource("3_4y3dx")
 [node name="Node" type="Node" unique_id=594247782]
 process_mode = 3
 script = ExtResource("1_iysw5")
+album_default_path = "res://Sprites/littleball2 - copia.png"
 
 [node name="Player 1" type="AudioStreamPlayer" parent="." unique_id=721592772]
 

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dn4qyuonfmime"]
+
+[ext_resource type="Script" uid="uid://dou1x6ycnctc0" path="res://Scripts/TextBox.gd" id="1_p7q1j"]
+[ext_resource type="AudioStream" uid="uid://bb13x2kwrfguw" path="res://SFX/TextBox/sin_nombre3.wav" id="2_lgpka"]
+[ext_resource type="Script" uid="uid://xhlbqcs3p8ph" path="res://Scripts/FadeCharacter.gd" id="2_ui8g0"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_lgpka"]
+script = ExtResource("2_ui8g0")
+metadata/_custom_type_script = "uid://xhlbqcs3p8ph"
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1894430699]
+script = ExtResource("1_p7q1j")
+Vel_speed = 1.0
+
+[node name="Control" type="Control" parent="." unique_id=1958775483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1902596906]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/Panel" unique_id=1451458750]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.914
+anchor_bottom = 0.664
+offset_right = -151.95996
+offset_bottom = 40.0
+bbcode_enabled = true
+text = "HOLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+scroll_active = false
+custom_effects = [SubResource("RichTextEffect_lgpka")]
+
+[node name="CBC" type="AudioStreamPlayer" parent="." unique_id=113308273]
+stream = ExtResource("2_lgpka")

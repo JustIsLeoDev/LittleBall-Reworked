@@ -1,7 +1,4 @@
 extends Node2D
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.actual_level = "Level01"
 	Global.can_pause = true
@@ -20,9 +17,3 @@ func _ready() -> void:
 	"icon_main",
     "LittleBall"
 )
-
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

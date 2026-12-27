@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://cnybygf0vrurw" path="res://Scripts/levels/stage_1lvl_1.gd" id="1_ep2xu"]
 [ext_resource type="Texture2D" uid="uid://dmsmqiqq3anqi" path="res://Sprites/Sin título.jpg" id="1_hnn4c"]
 [ext_resource type="PackedScene" uid="uid://b0imh1qcacpqm" path="res://Scenes/Player.tscn" id="1_x87hy"]
+[ext_resource type="Texture2D" uid="uid://gnrdv1qmxprp" path="res://Sprites/Walls.png" id="2_l1f7o"]
 [ext_resource type="PackedScene" uid="uid://cwkbvax7ad7fg" path="res://Scenes/Camera.tscn" id="2_sxtqu"]
 [ext_resource type="Texture2D" uid="uid://cnyvkh6878cqh" path="res://Sprites/ba830ed3-0597-4e6d-a080-d2cc689fc462.png" id="2_y2ej4"]
 [ext_resource type="Texture2D" uid="uid://bdfmkdtd4bg48" path="res://Sprites/white-brick-wall.jpg" id="3_mholk"]
 [ext_resource type="PackedScene" uid="uid://g54twu3e0vxr" path="res://Scenes/chowder_node.tscn" id="4_4kpcv"]
-[ext_resource type="Texture2D" uid="uid://cbbwgo3g7j5w3" path="res://Sprites/Purple_Wall.png" id="5_jq6y6"]
 [ext_resource type="PackedScene" uid="uid://bvv1e3sm3vkef" path="res://Scenes/killyou.tscn" id="6_jq6y6"]
 [ext_resource type="PackedScene" uid="uid://benqtk1sjs3y4" path="res://Scenes/audio_player_stereo.tscn" id="7_hnn4c"]
 [ext_resource type="PackedScene" uid="uid://cmgbvqs744kjs" path="res://Scenes/orb.tscn" id="10_12m2h"]
@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://csqfv10vtcbrc" path="res://Scenes/Puerta.tscn" id="14_m1q2x"]
 [ext_resource type="Script" uid="uid://skmcdwaarh85" path="res://Scenes/node_2d_5.gd" id="16_ky1xf"]
 [ext_resource type="Texture2D" uid="uid://uorfahqdbuu6" path="res://Sprites/mortadela.png" id="16_l1f7o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npdrs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x87hy"]
 size = Vector2(40931.5, 158)
@@ -43,6 +45,16 @@ script = ExtResource("1_ep2xu")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1528289610]
 
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=1790416946]
+self_modulate = Color(0.8747087, 0.056040764, 1, 1)
+texture_repeat = 2
+material = SubResource("ShaderMaterial_npdrs")
+position = Vector2(-5, 1)
+texture = ExtResource("2_l1f7o")
+texture_scale = Vector2(0.6, 0.6)
+polygon = PackedVector2Array(721, 455, 792, 267, 912, 110, 1109, -44, 1400, -138, 1694, -132, 2016, -4, 2150, 113, 2284, 279, 2353, 473)
+uv = PackedVector2Array(721, 455, 792, 267, 912, 110, 1109, -44, 1400, -138, 1694, -132, 2016, -4, 2150, 113, 2284, 279, 2353, 473)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=45544203]
 position = Vector2(17760.25, 499)
 shape = SubResource("RectangleShape2D_x87hy")
@@ -52,12 +64,13 @@ position = Vector2(1536, 723)
 shape = SubResource("CircleShape2D_06ofg")
 
 [node name="TextureRect" type="TextureRect" parent="StaticBody2D" unique_id=596592821]
+self_modulate = Color(0.8745098, 0.05490196, 1, 1)
 offset_left = -2708.0
 offset_top = 421.0
 offset_right = 844.5
-offset_bottom = 598.0
+offset_bottom = 1509.0
 scale = Vector2(2, 2)
-texture = ExtResource("5_jq6y6")
+texture = ExtResource("2_l1f7o")
 stretch_mode = 1
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1284228732]

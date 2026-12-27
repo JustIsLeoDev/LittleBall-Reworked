@@ -13,4 +13,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("HOLASOYFALSOXDDDD"):
-		get_tree().change_scene_to_file(str(Global.Target_level))
+		if Global.Target_level != "":
+			get_tree().change_scene_to_file(str(Global.Target_level))
+		else:
+			get_tree().change_scene_to_file("res://Music/death theme.ogg")

@@ -8,7 +8,7 @@ extends RigidBody2D
 func _ready() -> void:
 	add_to_group("HOLASOYFALSOXDDDD")
 	var size: Vector2 = sprite.texture.get_size()
-
+	sprite.texture = Global.player_sprite_texture
 	sprite.scale = Vector2(
 		target_scale / size.x,
 		target_scale / size.y

@@ -24,3 +24,5 @@ func evento_secreto() -> void:
 			print("Evento 3")
 		250:
 			print("EVOLETT DESBLOQUEADA")
+		300:
+			Global.state_event_OG1 = 100

@@ -25,6 +25,7 @@ var closing: bool = false
 
 
 func _ready() -> void:
+	randomize()
 	$Timer.start()
 	iniciar_salvapantallas()
 
@@ -35,7 +36,8 @@ func _process(delta: float) -> void:
 			_process_dvd(delta)
 
 		MODE.MAZE:
-			_process_maze(delta)
+			#_process_maze(delta)
+			pass
 
 		MODE.CRASHWIN:
 			pass
@@ -48,8 +50,8 @@ func _process(delta: float) -> void:
 
 
 func iniciar_salvapantallas() -> void:
-	#var numero: int = randi_range(0, 3)
-	var numero = 1
+	var numero: int = randi_range(0, 3)
+	#var numero = 0
 
 	dvd.hide()
 	maze.hide()
@@ -107,21 +109,10 @@ func _process_dvd(delta: float) -> void:
 		ball.position.y = clampf(ball.position.y, min_y, max_y)
 
 
-func _process_maze(delta: float) -> void:
-	pass
-
 
 func _on_timer_timeout() -> void:
 	iniciar_salvapantallas()
-
-
 func _input(event: InputEvent) -> void:
-	if closing:
-		return
-
-	closing = true
-	$Timer.stop()
-	mode = MODE.NONE
-
-	await get_tree().create_timer(2.0).timeout
-	queue_free()
+	if event:
+		#return
+		queue_free()
