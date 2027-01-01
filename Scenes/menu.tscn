@@ -2,6 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://b2eg1g6knojr0" path="res://shaders/Lava.gdshader" id="1_1rerr"]
 [ext_resource type="Script" uid="uid://br0n5s12mnssw" path="res://Scripts/menu.gd" id="1_wwsa2"]
+[ext_resource type="PackedScene" uid="uid://d0uha35wkfjr0" path="res://Scenes/opciones.tscn" id="2_8ph6h"]
 [ext_resource type="FontFile" uid="uid://dnvf0w56viu2b" path="res://fonts/MontenegrinGothicOne-Regular.ttf" id="2_cayip"]
 [ext_resource type="PackedScene" uid="uid://ca017i5b1po5a" path="res://Scenes/sky.tscn" id="2_jsrd8"]
 [ext_resource type="PackedScene" uid="uid://dn4tajj1ampmx" path="res://Scenes/Updater.tscn" id="2_wwsa2"]
@@ -26,11 +27,19 @@ shader_parameter/threshold = 0.2
 default_font = ExtResource("2_cayip")
 default_font_size = 65
 
+[sub_resource type="LabelSettings" id="LabelSettings_3anfm"]
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_u7tib"]
+shadow_color = Color(0, 0, 0, 1)
+
 [node name="Menu" type="CanvasLayer" unique_id=1401566200 node_paths=PackedStringArray("texture_rect", "objetis")]
 layer = 0
 script = ExtResource("1_wwsa2")
 texture_rect = NodePath("Control/Control/TextureRect")
 objetis = [NodePath("Control/Control/TextureRect")]
+
+[node name="Opciones" parent="." unique_id=70453775 instance=ExtResource("2_8ph6h")]
 
 [node name="Camera2D" parent="." unique_id=935593069 instance=ExtResource("12_g8i7c")]
 position = Vector2(329, 252)
@@ -127,13 +136,22 @@ grow_vertical = 0
 mouse_default_cursor_shape = 2
 alignment = 1
 
+[node name="Opciones" type="Button" parent="Control2/HBoxContainer" unique_id=519907048]
+layout_mode = 2
+focus_neighbor_right = NodePath("../Quit")
+mouse_default_cursor_shape = 2
+text = "Opciones"
+
 [node name="Play" type="Button" parent="Control2/HBoxContainer" unique_id=1782273940]
 layout_mode = 2
+focus_neighbor_right = NodePath("../Quit")
 mouse_default_cursor_shape = 2
 text = "BUTTONMENU1PLAY"
 
 [node name="Quit" type="Button" parent="Control2/HBoxContainer" unique_id=1581079542]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Play")
+focus_neighbor_right = NodePath("../Estadisticas")
 mouse_default_cursor_shape = 2
 text = "BUTTONMENU1QUIT"
 
@@ -200,6 +218,7 @@ grow_vertical = 2
 scale = Vector2(1, 1.0233506)
 mouse_filter = 2
 theme = SubResource("Theme_1rerr")
+theme_override_constants/outline_size = 10
 bbcode_enabled = true
 text = "[color=#808080]Little[/color][color=#A020F0]Ball[/color]"
 scroll_active = false
@@ -257,10 +276,12 @@ grow_vertical = 0
 [node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=89041486]
 layout_mode = 2
 text = "LABELMENUVERSION"
+label_settings = SubResource("LabelSettings_3anfm")
 
 [node name="Label2" type="Label" parent="Control/VBoxContainer" unique_id=2119576759]
 layout_mode = 2
 text = "Build: "
+label_settings = SubResource("LabelSettings_u7tib")
 
 [node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1624592268]
 visible = false
@@ -278,6 +299,7 @@ stretch_mode = 5
 stream = ExtResource("8_q3rjx")
 pitch_scale = 3.44
 
+[connection signal="pressed" from="Control2/HBoxContainer/Opciones" to="." method="_on_opciones_pressed"]
 [connection signal="pressed" from="Control2/HBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Control2/HBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Control2/HBoxContainer/Estadisticas" to="." method="_on_estadisticas_pressed"]

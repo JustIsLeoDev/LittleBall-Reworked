@@ -101,6 +101,7 @@ func toggle_pause() -> void:
 	Global.pause = not Global.pause
 	get_tree().paused = Global.pause
 	visible = Global.pause
+	$Control/HBoxContainer/Resume.grab_focus()
 
 
 func _on_music_value_changed(value: float) -> void:
@@ -124,3 +125,21 @@ func _on_option_button_item_selected(index: int) -> void:
 	pass # Replace with function body.
 func is_music_muted() -> bool:
 	return music_volume <= 0.0
+func _process(delta: float) -> void:
+	if not Global.can_quit:#true:#not Global.can_quit:
+		$Control/HBoxContainer/Quit.disabled = true
+		$Control/HBoxContainer/Quit.tooltip_text = "Boton desactivado \n no se puede quitar el juego en este momento" #traducir
+	else:
+		$Control/HBoxContainer/Quit.disabled = false
+		$Control/HBoxContainer/Quit.tooltip_text = "" #traducir
+
+
+func _on_opciones_pressed() -> void:
+	var existente = get_tree().get_first_node_in_group("EscenaOpciones")
+
+	if existente:
+		existente.queue_free()
+	else:
+		var opciones = preload("res://Scenes/opciones.tscn").instantiate()
+		#get_tree().root.
+		add_child(opciones)

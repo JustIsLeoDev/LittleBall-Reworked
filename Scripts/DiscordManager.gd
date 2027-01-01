@@ -33,7 +33,7 @@ func _inicializar_presence() -> void:
 
 func actualizar_presence(
 	details: String = "LittleBall",
-	state: String = "",
+	state: String = "Programando Littleball",
 	large_image: String = "icon_main",
 	large_image_text: String = "LittleBall",
 	small_image: String = "",
@@ -45,7 +45,9 @@ func actualizar_presence(
 
 	if restablecer_tiempo or _start_timestamp == 0:
 		_start_timestamp = int(Time.get_unix_time_from_system())
-
+	if Global.debug:
+		details = "Programando Littleball"
+		state = "Programando Littleball"
 	DiscordRPC.details = details
 	DiscordRPC.state = state
 

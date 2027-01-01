@@ -37,6 +37,7 @@ shader_parameter/outer_radius = 1.19
 script = ExtResource("1_rpqav")
 grapple_range = 1200.0
 grapple_jump_boost = 800.0
+grapple_margin = 320.0
 
 [node name="Line2D" type="Line2D" parent="." unique_id=530058478]
 z_index = -1
@@ -70,12 +71,12 @@ layout_mode = 2
 
 [node name="SpritePivot" type="Node2D" parent="." unique_id=1657608390]
 
-[node name="Sprite2D2" type="Sprite2D" parent="SpritePivot" unique_id=1594983541]
+[node name="Sprite2D2" type="Sprite2D" parent="SpritePivot" unique_id=1594983541 groups=["Managed_textures"]]
 self_modulate = Color(0, 0, 0, 1)
 scale = Vector2(0.38, 0.38)
 texture = ExtResource("4_nn08x")
 
-[node name="Sprite2D" type="Sprite2D" parent="SpritePivot" unique_id=862860345]
+[node name="Sprite2D" type="Sprite2D" parent="SpritePivot" unique_id=862860345 groups=["Managed_textures"]]
 scale = Vector2(0.24, 0.24)
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=1603240148]

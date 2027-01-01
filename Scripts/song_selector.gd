@@ -24,7 +24,7 @@ func _cargar_lista_canciones() -> void:
 			PM.error_print("Datos incompletos en una canción")
 			continue
 
-		var titulo: String = str(datos[0])
+		var titulo: String = tr(str(datos[0]))
 		var ruta: String = str(datos[1])
 		var bpm: float = float(datos[3])
 

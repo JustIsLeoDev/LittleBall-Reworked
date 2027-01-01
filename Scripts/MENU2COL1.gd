@@ -21,3 +21,5 @@ func _on_body_entered(body: Node2D) -> void:
 			zooming = true
 
 			PM.info_print("LA ESCALA DE LA CAMARA ES 1 " + str(camera.zoom))
+	await get_tree().create_timer(2.0).timeout
+	$"../StaticBody2D/CollisionShape2D12".disabled = false

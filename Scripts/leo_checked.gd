@@ -5,10 +5,11 @@ var cancion = Global.datos_canciones[36]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.can_pause = true
+	Global.can_quit = true
 	bpm = cancion[3]
 	MusicManager.stop_music()
 
-	MusicManager.try_play_music_por_ruta(cancion[1])
+	MusicManager.try_play_music_por_ruta(cancion[1],true)
 	
 	pass # Replace with function body.
 

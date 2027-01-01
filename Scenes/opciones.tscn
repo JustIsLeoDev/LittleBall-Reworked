@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://d0uha35wkfjr0"]
+
+[ext_resource type="Script" uid="uid://d1qfl5j21d882" path="res://Scripts/graficos.gd" id="1_3hjeq"]
+[ext_resource type="Script" uid="uid://brdj4d4v2iev1" path="res://Scripts/opciones.gd" id="1_6ip24"]
+[ext_resource type="Script" uid="uid://b36hcmmmwr16u" path="res://Scripts/opciones/controles/controles.gd" id="1_vck7s"]
+[ext_resource type="Texture2D" uid="uid://bx0ljyv8t6gl" path="res://Sprites/PC/keyboard.svg" id="2_o14iw"]
+
+[node name="Opciones" type="Node" unique_id=70453775 groups=["EscenaOpciones"]]
+script = ExtResource("1_6ip24")
+
+[node name="Window" type="Window" parent="." unique_id=1954985184]
+oversampling_override = 1.0
+mode = 1
+title = "Opciones"
+initial_position = 1
+size = Vector2i(600, 400)
+min_size = Vector2i(100, 200)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Window" unique_id=895854072]
+layer = 0
+
+[node name="Control" type="Control" parent="Window/CanvasLayer" unique_id=831670849]
+layout_mode = 3
+anchor_left = 0.025
+anchor_top = 0.025
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Window/CanvasLayer/Control" unique_id=385848973]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.040000003
+anchor_right = 0.978
+anchor_bottom = 0.978
+offset_top = -0.20000076
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="Window/CanvasLayer/Control" unique_id=141000988]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.013
+anchor_right = 1.0
+anchor_bottom = 0.48100004
+offset_left = -0.112000465
+offset_top = -8.0
+offset_right = -13.0
+offset_bottom = 232.89198
+grow_horizontal = 2
+current_tab = 0
+
+[node name="GRAFICOS" type="VBoxContainer" parent="Window/CanvasLayer/Control/TabContainer" unique_id=481047409]
+custom_minimum_size = Vector2(80, 100)
+custom_maximum_size = Vector2(600, 100)
+layout_mode = 2
+theme_override_constants/separation = 4
+script = ExtResource("1_3hjeq")
+metadata/_tab_index = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS" unique_id=1692492230]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "Preset de Graficos"
+scroll_active = false
+
+[node name="OptionButton" type="OptionButton" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel" unique_id=1232971099]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.79700005
+anchor_top = -0.045
+anchor_right = 0.961
+anchor_bottom = 0.601
+offset_left = -0.08001709
+offset_top = -0.00999999
+offset_right = -0.040039063
+offset_bottom = -0.017999649
+grow_horizontal = 2
+grow_vertical = 2
+selected = 1
+item_count = 4
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Ultra"
+popup/item_2/id = 2
+popup/item_3/text = "Custom"
+popup/item_3/id = 3
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS" unique_id=1059266637]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+text = "Calidad de texturas
+"
+scroll_active = false
+
+[node name="OptionButton" type="OptionButton" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel2" unique_id=1795743436]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.79800004
+anchor_right = 0.961
+anchor_bottom = 0.601
+offset_left = 0.27996826
+offset_top = -2.17
+offset_right = -0.040039063
+offset_bottom = -0.017999649
+grow_horizontal = 2
+grow_vertical = 2
+selected = 1
+item_count = 3
+popup/item_0/text = "Low"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "High"
+popup/item_2/id = 2
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS" unique_id=1312192083]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+text = "Brillo"
+scroll_active = false
+
+[node name="HSlider" type="HSlider" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel3" unique_id=1932095000]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.59800005
+anchor_top = 0.097
+anchor_right = 0.989
+anchor_bottom = 0.61300004
+offset_left = 0.23495483
+offset_top = -0.0069999695
+offset_right = 0.21795654
+offset_bottom = -0.0030002594
+min_value = 0.05
+max_value = 2.0
+step = 0.001
+value = 1.0
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS" unique_id=1204277857]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+text = "gamma"
+scroll_active = false
+
+[node name="HSlider" type="HSlider" parent="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel4" unique_id=383939410]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.59800005
+anchor_top = 0.097
+anchor_right = 0.989
+anchor_bottom = 0.61300004
+offset_left = 0.23495483
+offset_top = -0.0069999695
+offset_right = 0.21795654
+offset_bottom = -0.0030002594
+min_value = 0.5
+max_value = 2.0
+step = 0.001
+value = 1.0
+
+[node name="CONTROLES" type="VBoxContainer" parent="Window/CanvasLayer/Control/TabContainer" unique_id=564568962]
+visible = false
+layout_mode = 2
+script = ExtResource("1_vck7s")
+metadata/_tab_index = 1
+
+[node name="VScrollBar" type="VScrollBar" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES" unique_id=849595048]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar" unique_id=523532767]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Controles" type="Label" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer" unique_id=2126500434]
+layout_mode = 2
+text = "Controles
+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer" unique_id=118961627]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer" unique_id=1607784335]
+layout_mode = 2
+text = "jump"
+
+[node name="jump_1" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer" unique_id=67736495]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="jump_2" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer" unique_id=28715833]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="jump_3" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer" unique_id=1947208184]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer" unique_id=1216237814]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer2" unique_id=1728031392]
+layout_mode = 2
+text = "dash"
+
+[node name="dash_1" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer2" unique_id=345916407]
+custom_minimum_size = Vector2(50, 35)
+custom_maximum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="dash_2" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer2" unique_id=2131344078]
+custom_minimum_size = Vector2(50, 35)
+custom_maximum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="dash_3" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer2" unique_id=47085181]
+custom_minimum_size = Vector2(50, 35)
+custom_maximum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer" unique_id=1782637386]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer3" unique_id=1122760771]
+layout_mode = 2
+text = "act"
+
+[node name="act_1" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer3" unique_id=1513839567]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="act_2" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer3" unique_id=1270164647]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="act_3" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer3" unique_id=235923594]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer" unique_id=1168007863]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer4" unique_id=257609774]
+layout_mode = 2
+text = "Pause"
+
+[node name="Pause_1" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer4" unique_id=1234396975]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Pause_2" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer4" unique_id=41430816]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Pause_3" type="TextureButton" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/VScrollBar/VBoxContainer/HBoxContainer4" unique_id=1370940774]
+custom_minimum_size = Vector2(50, 35)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES" unique_id=1725277130]
+layout_mode = 2
+
+[node name="restablecer_controles" type="Button" parent="Window/CanvasLayer/Control/TabContainer/CONTROLES/Control" unique_id=1137902116]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 599.0
+offset_top = 274.0
+offset_right = -323.49298
+offset_bottom = 346.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.47, 0.47)
+text = "Restablecer controles"
+icon = ExtResource("2_o14iw")
+
+[node name="AUDIO" type="VBoxContainer" parent="Window/CanvasLayer/Control/TabContainer" unique_id=498009445]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]
+[connection signal="item_selected" from="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel/OptionButton" to="Window/CanvasLayer/Control/TabContainer/GRAFICOS" method="_on_preset_button_item_selected"]
+[connection signal="item_selected" from="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel2/OptionButton" to="Window/CanvasLayer/Control/TabContainer/GRAFICOS" method="_on_texture_quality_button_item_selected"]
+[connection signal="value_changed" from="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel3/HSlider" to="Window/CanvasLayer/Control/TabContainer/GRAFICOS" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="Window/CanvasLayer/Control/TabContainer/GRAFICOS/RichTextLabel4/HSlider" to="Window/CanvasLayer/Control/TabContainer/GRAFICOS" method="_on_gamma_value_changed"]
+[connection signal="pressed" from="Window/CanvasLayer/Control/TabContainer/CONTROLES/Control/restablecer_controles" to="Window/CanvasLayer/Control/TabContainer/CONTROLES" method="_on_restablecer_controles_pressed"]

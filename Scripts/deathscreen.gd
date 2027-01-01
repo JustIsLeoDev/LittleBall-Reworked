@@ -15,9 +15,12 @@ var posicion_original: Vector2
 
 
 func _ready() -> void:
+	ControlManager.asignaciones_cambiadas.connect(actualizar)
+	ControlManager.controlador_cambiado.connect(func(_nuevo): actualizar())
+
 	posicion_original = muerte_txt.position
+	actualizar()
 	reset()
-	#_toggle()
 
 
 func reset() -> void:
@@ -127,3 +130,32 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Reiniciar") and activo:
 		reset()
 		#get_tree().reload_current_scene()
+func actualizar() -> void:
+	reiniciar_rchtxt.clear()
+
+	reiniciar_rchtxt.add_text(tr("TEXTREINICIAR"))
+
+	for i in range(1, 4):
+		var evento: InputEvent = ControlManager.get("Reiniciar_" + str(i))
+
+		if evento == null:
+			continue
+
+		var icono: Texture2D = ControlManager.obtener_icono(evento)
+
+		if icono != null:
+			reiniciar_rchtxt.add_image(icono, 24, 24)
+		else:
+			reiniciar_rchtxt.add_text("?")
+
+		var hay_siguiente := false
+
+		for j in range(i + 1, 4):
+			if ControlManager.get("reset_" + str(j)) != null:
+				hay_siguiente = true
+				break
+
+		if hay_siguiente:
+			reiniciar_rchtxt.add_text(", ")
+
+	reiniciar_rchtxt.add_text(tr("TEXTREINICIARFINAL"))

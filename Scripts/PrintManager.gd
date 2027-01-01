@@ -1,6 +1,6 @@
 extends Node
 
-const GAME_FOLDER: String = "LittleBallFunc"
+const GAME_FOLDER: String = "LittleBall"
 const LOG_FOLDER_NAME: String = "logs"
 const SESSION_FILE_NAME: String = "session_count.dat"
 

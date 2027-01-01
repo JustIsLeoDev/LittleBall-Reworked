@@ -5,6 +5,7 @@ extends Node2D
 func _ready() -> void:
 	Global.actual_level = "Level03"
 	Global.can_pause = true
+	Global.can_quit = true
 	Global.can_reset = true
 	Global.level_text = "LVL3"
 	Global.is_in_level = true

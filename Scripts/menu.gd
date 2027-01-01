@@ -5,11 +5,13 @@ extends CanvasLayer
 @export var objetis : Array[Node]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.actual_player = 0
+	Global.muertes = 0
 	respirar_sprite(objetis)
 	texture_rect.texture = Global.player_sprite_texture#preload("res://Sprites/littleball2 - copia.png")
 	$Control/VBoxContainer/Label.text = "Version: " + str(Global.version)
 	Global.can_pause = false
-	Global.pause = false
+	Global.can_quit = false
 	Global.can_reset = false
 	Global.actual_level = "Menu"
 	Global.level_text = ""
@@ -22,9 +24,9 @@ func _ready() -> void:
 )
 	language_selector.select(Global.indice_lan)
 	$Control/VBoxContainer/Label2.text = "Build: " + str(PM.session_number)
-	pass # Replace with function body.
-
-
+	$Control2/HBoxContainer/Play.grab_focus()
+	await get_tree().create_timer(0.1).timeout
+	$Opciones.queue_free()
 
 
 
@@ -46,6 +48,7 @@ func reiniciar_valores():
 	Global.actual_player = 0
 	Global.muertes = 0
 	Global.can_pause = true
+	Global.can_quit = true
 
 
 func _on_option_button_item_selected(index: int) -> void:
@@ -112,3 +115,13 @@ func respirar_sprite(objetos: Array[Node]) -> void:
 			Vector2(escala_inhalar.x, escala_inhalar.y) if not objeto is Node3D else escala_inhalar,
 			3.0
 		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _on_opciones_pressed() -> void:
+	var existente = get_tree().get_first_node_in_group("EscenaOpciones")
+
+	if existente:
+		existente.queue_free()
+	else:
+		var opciones = preload("res://Scenes/opciones.tscn").instantiate()
+		get_tree().root.add_child(opciones)

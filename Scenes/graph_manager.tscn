@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dk57tbuacypc5"]
+
+[ext_resource type="Shader" uid="uid://hn3ly5lycsof" path="res://Scenes/Brightness.gdshader" id="1_difky"]
+[ext_resource type="Script" uid="uid://rclfn0vo1ebq" path="res://Scripts/graph_manager.gd" id="1_so8ie"]
+[ext_resource type="Shader" uid="uid://miw13db4u3qk" path="res://shaders/Gamma.gdshader" id="2_so8ie"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kslr2"]
+shader = ExtResource("2_so8ie")
+shader_parameter/gamma = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npewc"]
+shader = ExtResource("1_difky")
+shader_parameter/brightness = 1.0
+
+[node name="GraphManager" type="Node" unique_id=329183185]
+script = ExtResource("1_so8ie")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1559693833]
+layer = 31
+
+[node name="Gamma" type="ColorRect" parent="CanvasLayer" unique_id=1027519319]
+material = SubResource("ShaderMaterial_kslr2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Brightness" type="ColorRect" parent="CanvasLayer" unique_id=137022174]
+material = SubResource("ShaderMaterial_npewc")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

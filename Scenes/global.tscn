@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://387wcf25tu4g"]
+
+[ext_resource type="Script" uid="uid://bqh77vjo2fa6a" path="res://Scripts/global.gd" id="1_koean"]
+[ext_resource type="Texture2D" uid="uid://wx2dqct5iym4" path="res://Sprites/PC/keyboard_any.svg" id="2_usqjd"]
+[ext_resource type="Texture2D" uid="uid://cf2i8y3efsnsk" path="res://Sprites/PC/keyboard_a.svg" id="2_vge43"]
+[ext_resource type="Texture2D" uid="uid://bvw2uaf507mri" path="res://Sprites/littleball2.png" id="2_wc87b"]
+[ext_resource type="Texture2D" uid="uid://1jtjuew1kd0h" path="res://Sprites/PC/keyboard_space.svg" id="3_cb21j"]
+[ext_resource type="Texture2D" uid="uid://bvjm2rk8wv2gj" path="res://Sprites/Bola.png" id="3_iofmi"]
+[ext_resource type="Texture2D" uid="uid://ccbpbrutms1e" path="res://Sprites/PC/keyboard_b.svg" id="3_rw76x"]
+[ext_resource type="Texture2D" uid="uid://dag8yhu3yukae" path="res://Sprites/PC/keyboard_enter.svg" id="4_l483k"]
+[ext_resource type="Texture2D" uid="uid://bfvgkgtedjwi6" path="res://Sprites/PC/keyboard_c.svg" id="4_wc87b"]
+[ext_resource type="Texture2D" uid="uid://boeswcxw4r6ix" path="res://Sprites/PC/keyboard_escape.svg" id="5_5s1lq"]
+[ext_resource type="Texture2D" uid="uid://ofxk7bh2krro" path="res://Sprites/PC/keyboard_d.svg" id="5_iofmi"]
+[ext_resource type="Texture2D" uid="uid://ds47isoscg8la" path="res://Sprites/PC/keyboard_e.svg" id="6_7pw3q"]
+[ext_resource type="Texture2D" uid="uid://b2gqcfjnc1wwr" path="res://Sprites/PC/keyboard_shift.svg" id="6_f7o0e"]
+[ext_resource type="Texture2D" uid="uid://b8uf6ei2k8ute" path="res://Sprites/PC/keyboard_f.svg" id="7_1oc0r"]
+[ext_resource type="Texture2D" uid="uid://dcvpwsl0246j1" path="res://Sprites/PC/keyboard_ctrl.svg" id="7_bkqa1"]
+[ext_resource type="Texture2D" uid="uid://ca1prxte22kci" path="res://Sprites/PC/keyboard_alt.svg" id="8_3bqxb"]
+[ext_resource type="Texture2D" uid="uid://c8nd8y8sd4xsg" path="res://Sprites/PC/keyboard_g.svg" id="8_jf3o8"]
+[ext_resource type="Texture2D" uid="uid://dsng44xu5q64g" path="res://Sprites/PC/keyboard_h.svg" id="9_6i7yy"]
+[ext_resource type="Texture2D" uid="uid://b1ndn8gwv2jx4" path="res://Sprites/PC/keyboard_tab.svg" id="9_736te"]
+[ext_resource type="Texture2D" uid="uid://bkqx1d0boxrx7" path="res://Sprites/PC/keyboard_i.svg" id="10_cjcpi"]
+[ext_resource type="Texture2D" uid="uid://bxrwfvwdugojw" path="res://Sprites/PC/keyboard_backspace_icon.svg" id="10_nrokq"]
+[ext_resource type="Texture2D" uid="uid://ckk5oec1q1aj1" path="res://Sprites/PC/keyboard_delete.svg" id="11_8cwlh"]
+[ext_resource type="Texture2D" uid="uid://cjql82a6dsu1" path="res://Sprites/PC/keyboard_j.svg" id="11_y01ip"]
+[ext_resource type="Texture2D" uid="uid://drfsfon1lh0ff" path="res://Sprites/PC/keyboard_k.svg" id="12_1mt2w"]
+[ext_resource type="Texture2D" uid="uid://bdafe7ss8fvlb" path="res://Sprites/PC/keyboard_arrow_up.svg" id="12_a7uyn"]
+[ext_resource type="Texture2D" uid="uid://chp2youxpwarj" path="res://Sprites/PC/keyboard_l.svg" id="13_08gvo"]
+[ext_resource type="Texture2D" uid="uid://cehmbg67v2rfe" path="res://Sprites/PC/keyboard_arrow_down.svg" id="13_ja38a"]
+[ext_resource type="Texture2D" uid="uid://bsm2k4j6nu088" path="res://Sprites/PC/keyboard_arrow_left.svg" id="14_0eblm"]
+[ext_resource type="Texture2D" uid="uid://dqwh62sc3v0g7" path="res://Sprites/PC/keyboard_m.svg" id="14_q7xqy"]
+[ext_resource type="Texture2D" uid="uid://uyit6i78s55e" path="res://Sprites/PC/keyboard_arrow_right.svg" id="15_0a5xb"]
+[ext_resource type="Texture2D" uid="uid://bbkaci6u5ooba" path="res://Sprites/PC/keyboard_n.svg" id="15_j7ccc"]
+[ext_resource type="Texture2D" uid="uid://buem735fdv60k" path="res://Sprites/PC/keyboard_o.svg" id="16_nxsy0"]
+[ext_resource type="Texture2D" uid="uid://ctgakwl4llyi7" path="res://Sprites/PC/mouse.svg" id="16_riilw"]
+[ext_resource type="Texture2D" uid="uid://dbckyhc1svya" path="res://Sprites/PC/mouse_left.svg" id="17_o3p6b"]
+[ext_resource type="Texture2D" uid="uid://ci1w4y07sjqvj" path="res://Sprites/PC/keyboard_p.svg" id="17_svl51"]
+[ext_resource type="Texture2D" uid="uid://sy7e6a1lgsx3" path="res://Sprites/PC/keyboard_q.svg" id="18_4rbcp"]
+[ext_resource type="Texture2D" uid="uid://cbfaep0f6tw8d" path="res://Sprites/PC/mouse_right.svg" id="18_yo6r1"]
+[ext_resource type="Texture2D" uid="uid://ckjk56swcu3k" path="res://Sprites/PC/keyboard_r.svg" id="19_fpqd3"]
+[ext_resource type="Texture2D" uid="uid://dfgswpiaqla0l" path="res://Sprites/PC/mouse_scroll.svg" id="19_pl6v4"]
+[ext_resource type="Texture2D" uid="uid://3b5016is4vup" path="res://Sprites/PC/keyboard_s.svg" id="20_idrqy"]
+[ext_resource type="Texture2D" uid="uid://iimixs0ucxpy" path="res://Sprites/PC/mouse_scroll_up.svg" id="20_v7cac"]
+[ext_resource type="Texture2D" uid="uid://dlrwicegeaa8y" path="res://Sprites/PC/keyboard_t.svg" id="21_b1ox0"]
+[ext_resource type="Texture2D" uid="uid://5j506q8dkxfy" path="res://Sprites/PC/mouse_scroll_down.svg" id="21_rjclk"]
+[ext_resource type="Texture2D" uid="uid://5j3xdqigu25h" path="res://Sprites/XBOX/abxy/button_xbox_digital_a_1.png" id="22_3l8es"]
+[ext_resource type="Texture2D" uid="uid://wxcvp13xd1g8" path="res://Sprites/PC/keyboard_u.svg" id="22_swtgg"]
+[ext_resource type="Texture2D" uid="uid://c6nfbl4c321rp" path="res://Sprites/XBOX/abxy/button_xbox_digital_b_1.png" id="23_g4ekf"]
+[ext_resource type="Texture2D" uid="uid://mqd8v7y30e4f" path="res://Sprites/PC/keyboard_v.svg" id="23_k2fud"]
+[ext_resource type="Texture2D" uid="uid://6gcal0f0cqdy" path="res://Sprites/PC/keyboard_w.svg" id="24_0ee1o"]
+[ext_resource type="Texture2D" uid="uid://btblhkx8fn7x1" path="res://Sprites/XBOX/abxy/button_xbox_digital_x_1.png" id="24_fb4kw"]
+[ext_resource type="Texture2D" uid="uid://cf5ofw4rex20i" path="res://Sprites/XBOX/abxy/button_xbox_digital_y_1.png" id="25_0qdph"]
+[ext_resource type="Texture2D" uid="uid://b7fye23etiei1" path="res://Sprites/PC/keyboard_x.svg" id="25_bne8w"]
+[ext_resource type="Texture2D" uid="uid://css3g7d5com27" path="res://Sprites/PC/keyboard_y.svg" id="26_3vt3s"]
+[ext_resource type="Texture2D" uid="uid://c8kqgd1f51spx" path="res://Sprites/XBOX/shoulder/button_xbox_digital_bumper_light_1.png" id="26_psr32"]
+[ext_resource type="Texture2D" uid="uid://gegdci6g6h2b" path="res://Sprites/PC/keyboard_z.svg" id="27_aj70l"]
+[ext_resource type="Texture2D" uid="uid://4vri1pe0uxm3" path="res://Sprites/XBOX/shoulder/button_xbox_digital_bumper_light_2.png" id="27_ep7u7"]
+[ext_resource type="Texture2D" uid="uid://cx73qn856ba70" path="res://Sprites/XBOX/shoulder/button_xbox_digital_bumper_dark_3.png" id="28_htkfe"]
+[ext_resource type="Texture2D" uid="uid://c306ppfdf8d46" path="res://Sprites/PC/keyboard_0.svg" id="28_m0hv8"]
+[ext_resource type="Texture2D" uid="uid://ds3tgre8yh5hw" path="res://Sprites/XBOX/shoulder/button_xbox_digital_bumper_dark_4.png" id="29_pvies"]
+[ext_resource type="Texture2D" uid="uid://tx1vjbuhmkgn" path="res://Sprites/PC/keyboard_1.svg" id="29_voavi"]
+[ext_resource type="Texture2D" uid="uid://dytlnoq4udmsx" path="res://Sprites/PC/keyboard_2.svg" id="30_gg3la"]
+[ext_resource type="Texture2D" uid="uid://cdb5hj3ux4b4x" path="res://Sprites/XBOX/analog/button_xbox_digital_analog_click_light_4.png" id="30_poiyd"]
+[ext_resource type="Texture2D" uid="uid://8k3erfhjjp8v" path="res://Sprites/XBOX/analog/button_xbox_digital_analog_click_light_5.png" id="31_jy5t4"]
+[ext_resource type="Texture2D" uid="uid://dcgngaiy4igb7" path="res://Sprites/PC/keyboard_3.svg" id="31_mte14"]
+[ext_resource type="Texture2D" uid="uid://dyixmrbwk83dp" path="res://Sprites/XBOX/system/button_xbox_digital_start_2.png" id="32_gv4dd"]
+[ext_resource type="Texture2D" uid="uid://osy1odkedaln" path="res://Sprites/PC/keyboard_4.svg" id="32_hqxg6"]
+[ext_resource type="Texture2D" uid="uid://df7pcs20y7qqh" path="res://Sprites/XBOX/system/button_xbox_digital_menu_1.png" id="33_4ayq2"]
+[ext_resource type="Texture2D" uid="uid://chaydybu0evw7" path="res://Sprites/PC/keyboard_5.svg" id="33_nirmo"]
+[ext_resource type="Texture2D" uid="uid://b6twgc2qjj2ou" path="res://Sprites/XBOX/system/button_xbox_digital_home_green.png" id="34_30yfc"]
+[ext_resource type="Texture2D" uid="uid://b7ybck552w80l" path="res://Sprites/PC/keyboard_6.svg" id="34_mpnec"]
+[ext_resource type="Texture2D" uid="uid://hvjvyruwfac0" path="res://Sprites/PC/keyboard_7.svg" id="35_7vr5m"]
+[ext_resource type="Texture2D" uid="uid://cgxnmh81q2gdg" path="res://Sprites/XBOX/xbox2/xbox_stick_l_up.svg" id="35_vhak2"]
+[ext_resource type="Texture2D" uid="uid://djy1l7fyecg8" path="res://Sprites/PC/keyboard_8.svg" id="36_0hln1"]
+[ext_resource type="Texture2D" uid="uid://c50xbjq2n6i2k" path="res://Sprites/XBOX/xbox2/xbox_stick_l_down.svg" id="36_t05bl"]
+[ext_resource type="Texture2D" uid="uid://fbsiafhwj1oj" path="res://Sprites/XBOX/xbox2/xbox_stick_l_left.svg" id="37_5flrp"]
+[ext_resource type="Texture2D" uid="uid://c3sx47n232lca" path="res://Sprites/PC/keyboard_9.svg" id="37_hqumi"]
+[ext_resource type="Texture2D" uid="uid://dt3twdj8rx51p" path="res://Sprites/XBOX/xbox2/xbox_stick_l_right.svg" id="38_neye8"]
+[ext_resource type="Texture2D" uid="uid://b08m5h6hjudf3" path="res://Sprites/XBOX/xbox2/xbox_stick_r_up.svg" id="39_pemuu"]
+[ext_resource type="Texture2D" uid="uid://dk5tngdkyvyum" path="res://Sprites/XBOX/xbox2/xbox_stick_r_down.svg" id="40_mcqpd"]
+[ext_resource type="Texture2D" uid="uid://bj2ho48vdvfgg" path="res://Sprites/XBOX/xbox2/xbox_stick_r_left.svg" id="41_6bb7s"]
+[ext_resource type="Texture2D" uid="uid://bb5q6ddxt1eti" path="res://Sprites/XBOX/xbox2/xbox_stick_r_right.svg" id="42_wjaj7"]
+[ext_resource type="Texture2D" uid="uid://dbgfwj4pbquld" path="res://Sprites/PC/keyboard_insert.svg" id="48_vhcr8"]
+[ext_resource type="Texture2D" uid="uid://bgrb4xrhsq7jm" path="res://Sprites/PC/keyboard_home.svg" id="49_hakas"]
+[ext_resource type="Texture2D" uid="uid://be155sx5b5uqx" path="res://Sprites/PC/keyboard_end.svg" id="50_ddy3r"]
+[ext_resource type="Texture2D" uid="uid://j051q6bo0y5s" path="res://Sprites/PC/keyboard_page_up.svg" id="51_w0i1u"]
+[ext_resource type="Texture2D" uid="uid://de1qqv7uoyo85" path="res://Sprites/PC/keyboard_page_down.svg" id="52_gbp6j"]
+[ext_resource type="Texture2D" uid="uid://j0yy074x44bi" path="res://Sprites/PC/keyboard_capslock.svg" id="53_tgtm6"]
+[ext_resource type="Texture2D" uid="uid://bkvx0xfo6uvxm" path="res://Sprites/PC/keyboard_numlock.svg" id="54_jxg2d"]
+[ext_resource type="Texture2D" uid="uid://oumk13y72kbu" path="res://Sprites/PC/keyboard_scroll_lock.svg" id="55_tmhgy"]
+[ext_resource type="Texture2D" uid="uid://085jpgh2pnga" path="res://Sprites/PC/keyboard_printscreen.svg" id="56_uvsbr"]
+[ext_resource type="Texture2D" uid="uid://du2htb7m0a0bx" path="res://Sprites/PC/keyboard_pause.svg" id="57_b48ar"]
+[ext_resource type="Texture2D" uid="uid://cglpu1ja7l6ks" path="res://Sprites/PC/keyboard_f1.svg" id="62_tqjlw"]
+[ext_resource type="Texture2D" uid="uid://bqviff66mhodo" path="res://Sprites/PC/keyboard_f2.svg" id="63_uksre"]
+[ext_resource type="Texture2D" uid="uid://oko781001j4g" path="res://Sprites/PC/keyboard_f3.svg" id="64_t58tg"]
+[ext_resource type="Texture2D" uid="uid://d0o76adis5t5e" path="res://Sprites/PC/keyboard_f4.svg" id="65_2mgnd"]
+[ext_resource type="Texture2D" uid="uid://c1l6l2xds2vjf" path="res://Sprites/PC/keyboard_f5.svg" id="66_32r1c"]
+[ext_resource type="Texture2D" uid="uid://b07qh718ux0wx" path="res://Sprites/PC/keyboard_f6.svg" id="67_vpcpa"]
+[ext_resource type="Texture2D" uid="uid://ct8imfrq2p5x1" path="res://Sprites/PC/keyboard_f7.svg" id="68_11mj2"]
+[ext_resource type="Texture2D" uid="uid://cq3pxn2usydyb" path="res://Sprites/PC/keyboard_f8.svg" id="69_2ypds"]
+[ext_resource type="Texture2D" uid="uid://dt8owfbod8n3h" path="res://Sprites/PC/keyboard_f9.svg" id="70_fvghr"]
+[ext_resource type="Texture2D" uid="uid://dsw7flc5wkco8" path="res://Sprites/PC/keyboard_f10.svg" id="71_exnwl"]
+[ext_resource type="Texture2D" uid="uid://dj5c08gipgmkj" path="res://Sprites/PC/keyboard_f11.svg" id="72_5m0xn"]
+[ext_resource type="Texture2D" uid="uid://urw7ueh8j08j" path="res://Sprites/PC/keyboard_f12.svg" id="73_ff4c7"]
+[ext_resource type="Texture2D" uid="uid://dxw40t2x32l5y" path="res://Sprites/PC/keyboard_minus.svg" id="74_ymn0m"]
+[ext_resource type="Texture2D" uid="uid://v4ewv2iambg0" path="res://Sprites/PC/keyboard_equals.svg" id="75_vd6yt"]
+[ext_resource type="Texture2D" uid="uid://dd2ekdb8yfu6u" path="res://Sprites/PC/keyboard_bracket_less.svg" id="76_wx6cl"]
+[ext_resource type="Texture2D" uid="uid://b4mf0lggwkcmq" path="res://Sprites/PC/keyboard_bracket_greater.svg" id="77_uyjmw"]
+[ext_resource type="Texture2D" uid="uid://drk7fcl2tf7rx" path="res://Sprites/PC/keyboard_slash_back.svg" id="78_qp84k"]
+[ext_resource type="Texture2D" uid="uid://d01n36n6g5xi5" path="res://Sprites/PC/keyboard_semicolon.svg" id="79_jlv15"]
+[ext_resource type="Texture2D" uid="uid://c1rqxwhxyidkv" path="res://Sprites/PC/keyboard_apostrophe.svg" id="80_wa067"]
+[ext_resource type="Texture2D" uid="uid://c6gxf34u4vtu1" path="res://Sprites/PC/keyboard_comma.svg" id="81_8bsc1"]
+[ext_resource type="Texture2D" uid="uid://bdrlgevk4disn" path="res://Sprites/PC/keyboard_period.svg" id="82_m1m0p"]
+[ext_resource type="Texture2D" uid="uid://dqev0il418waa" path="res://Sprites/PC/keyboard_slash_forward.svg" id="83_33joo"]
+[ext_resource type="Texture2D" uid="uid://bgk85mpqeobwl" path="res://Sprites/XBOX/dpad/button_xboxone_dpad_dark_1.png" id="103_fdqq1"]
+[ext_resource type="Texture2D" uid="uid://hu0pq2687s2b" path="res://Sprites/XBOX/dpad/button_xboxone_dpad_light_3.png" id="104_rcm2o"]
+[ext_resource type="Texture2D" uid="uid://c537qekh785gt" path="res://Sprites/XBOX/dpad/button_xboxone_dpad_dark_4.png" id="105_rcxp6"]
+[ext_resource type="Texture2D" uid="uid://cs8bxnjdcreis" path="res://Sprites/XBOX/dpad/button_xboxone_dpad_light_2.png" id="106_nh4ui"]
+
+[node name="Global" type="Node" unique_id=1184541990]
+script = ExtResource("1_koean")
+player_sprite_texture = ExtResource("2_wc87b")
+player_outline_texture = ExtResource("3_iofmi")
+icono_a = ExtResource("2_vge43")
+icono_b = ExtResource("3_rw76x")
+icono_c = ExtResource("4_wc87b")
+icono_d = ExtResource("5_iofmi")
+icono_e = ExtResource("6_7pw3q")
+icono_f = ExtResource("7_1oc0r")
+icono_g = ExtResource("8_jf3o8")
+icono_h = ExtResource("9_6i7yy")
+icono_i = ExtResource("10_cjcpi")
+icono_j = ExtResource("11_y01ip")
+icono_k = ExtResource("12_1mt2w")
+icono_l = ExtResource("13_08gvo")
+icono_m = ExtResource("14_q7xqy")
+icono_n = ExtResource("15_j7ccc")
+icono_o = ExtResource("16_nxsy0")
+icono_p = ExtResource("17_svl51")
+icono_q = ExtResource("18_4rbcp")
+icono_r = ExtResource("19_fpqd3")
+icono_s = ExtResource("20_idrqy")
+icono_t = ExtResource("21_b1ox0")
+icono_u = ExtResource("22_swtgg")
+icono_v = ExtResource("23_k2fud")
+icono_w = ExtResource("24_0ee1o")
+icono_x = ExtResource("25_bne8w")
+icono_y = ExtResource("26_3vt3s")
+icono_z = ExtResource("27_aj70l")
+icono_0 = ExtResource("28_m0hv8")
+icono_1 = ExtResource("29_voavi")
+icono_2 = ExtResource("30_gg3la")
+icono_3 = ExtResource("31_mte14")
+icono_4 = ExtResource("32_hqxg6")
+icono_5 = ExtResource("33_nirmo")
+icono_6 = ExtResource("34_mpnec")
+icono_7 = ExtResource("35_7vr5m")
+icono_8 = ExtResource("36_0hln1")
+icono_9 = ExtResource("37_hqumi")
+icono_tecla_generica = ExtResource("2_usqjd")
+icono_space = ExtResource("3_cb21j")
+icono_enter = ExtResource("4_l483k")
+icono_escape = ExtResource("5_5s1lq")
+icono_shift = ExtResource("6_f7o0e")
+icono_ctrl = ExtResource("7_bkqa1")
+icono_alt = ExtResource("8_3bqxb")
+icono_tab = ExtResource("9_736te")
+icono_backspace = ExtResource("10_nrokq")
+icono_delete = ExtResource("11_8cwlh")
+icono_insert = ExtResource("48_vhcr8")
+icono_home = ExtResource("49_hakas")
+icono_end = ExtResource("50_ddy3r")
+icono_page_up = ExtResource("51_w0i1u")
+icono_page_down = ExtResource("52_gbp6j")
+icono_caps_lock = ExtResource("53_tgtm6")
+icono_num_lock = ExtResource("54_jxg2d")
+icono_scroll_lock = ExtResource("55_tmhgy")
+icono_print_screen = ExtResource("56_uvsbr")
+icono_pause = ExtResource("57_b48ar")
+icono_menu = ExtResource("49_hakas")
+icono_flecha_arriba = ExtResource("12_a7uyn")
+icono_flecha_abajo = ExtResource("13_ja38a")
+icono_flecha_izquierda = ExtResource("14_0eblm")
+icono_flecha_derecha = ExtResource("15_0a5xb")
+icono_f1 = ExtResource("62_tqjlw")
+icono_f2 = ExtResource("63_uksre")
+icono_f3 = ExtResource("64_t58tg")
+icono_f4 = ExtResource("65_2mgnd")
+icono_f5 = ExtResource("66_32r1c")
+icono_f6 = ExtResource("67_vpcpa")
+icono_f7 = ExtResource("68_11mj2")
+icono_f8 = ExtResource("69_2ypds")
+icono_f9 = ExtResource("70_fvghr")
+icono_f10 = ExtResource("71_exnwl")
+icono_f11 = ExtResource("72_5m0xn")
+icono_f12 = ExtResource("73_ff4c7")
+icono_grave = ExtResource("2_usqjd")
+icono_minus = ExtResource("74_ymn0m")
+icono_equal = ExtResource("75_vd6yt")
+icono_bracket_left = ExtResource("76_wx6cl")
+icono_bracket_right = ExtResource("77_uyjmw")
+icono_backslash = ExtResource("78_qp84k")
+icono_semicolon = ExtResource("79_jlv15")
+icono_apostrophe = ExtResource("80_wa067")
+icono_comma = ExtResource("81_8bsc1")
+icono_period = ExtResource("82_m1m0p")
+icono_slash = ExtResource("83_33joo")
+icono_kp_0 = ExtResource("28_m0hv8")
+icono_kp_1 = ExtResource("29_voavi")
+icono_kp_2 = ExtResource("30_gg3la")
+icono_kp_3 = ExtResource("31_mte14")
+icono_kp_4 = ExtResource("32_hqxg6")
+icono_kp_5 = ExtResource("33_nirmo")
+icono_kp_6 = ExtResource("34_mpnec")
+icono_kp_7 = ExtResource("35_7vr5m")
+icono_kp_8 = ExtResource("36_0hln1")
+icono_kp_9 = ExtResource("37_hqumi")
+icono_kp_add = ExtResource("2_usqjd")
+icono_kp_subtract = ExtResource("2_usqjd")
+icono_kp_multiply = ExtResource("2_usqjd")
+icono_kp_divide = ExtResource("2_usqjd")
+icono_kp_decimal = ExtResource("2_usqjd")
+icono_kp_enter = ExtResource("2_usqjd")
+icono_meta = ExtResource("2_usqjd")
+icono_super = ExtResource("2_usqjd")
+icono_hyper = ExtResource("2_usqjd")
+icono_raton_generico = ExtResource("16_riilw")
+icono_raton_izquierdo = ExtResource("17_o3p6b")
+icono_raton_derecho = ExtResource("18_yo6r1")
+icono_raton_medio = ExtResource("19_pl6v4")
+icono_rueda_arriba = ExtResource("20_v7cac")
+icono_rueda_abajo = ExtResource("21_rjclk")
+icono_xbox_a = ExtResource("22_3l8es")
+icono_xbox_b = ExtResource("23_g4ekf")
+icono_xbox_x = ExtResource("24_fb4kw")
+icono_xbox_y = ExtResource("25_0qdph")
+icono_xbox_lb = ExtResource("26_psr32")
+icono_xbox_rb = ExtResource("27_ep7u7")
+icono_xbox_lt = ExtResource("28_htkfe")
+icono_xbox_rt = ExtResource("29_pvies")
+icono_xbox_ls = ExtResource("30_poiyd")
+icono_xbox_rs = ExtResource("31_jy5t4")
+icono_xbox_start = ExtResource("32_gv4dd")
+icono_xbox_back = ExtResource("33_4ayq2")
+icono_xbox_generico = ExtResource("34_30yfc")
+icono_xbox_dpad_arriba = ExtResource("103_fdqq1")
+icono_xbox_dpad_abajo = ExtResource("104_rcm2o")
+icono_xbox_dpad_izquierda = ExtResource("105_rcxp6")
+icono_xbox_dpad_derecha = ExtResource("106_nh4ui")
+icono_xbox_stick_izquierdo_arriba = ExtResource("35_vhak2")
+icono_xbox_stick_izquierdo_abajo = ExtResource("36_t05bl")
+icono_xbox_stick_izquierdo_izquierda = ExtResource("37_5flrp")
+icono_xbox_stick_izquierdo_derecha = ExtResource("38_neye8")
+icono_xbox_stick_derecho_arriba = ExtResource("39_pemuu")
+icono_xbox_stick_derecho_abajo = ExtResource("40_mcqpd")
+icono_xbox_stick_derecho_izquierda = ExtResource("41_6bb7s")
+icono_xbox_stick_derecho_derecha = ExtResource("42_wjaj7")

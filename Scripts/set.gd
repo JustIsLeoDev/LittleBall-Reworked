@@ -294,36 +294,38 @@ func _input(event: InputEvent) -> void:
 		_log_lowpass("INPUT", "Pause recibida.")
 		PauseMenu.toggle_pause()
 
-	if Global.debug:
-		if event.is_action_pressed("Reiniciar") and Global.can_reset:
-			var is_transition_scene: bool = false
+	# REINICIAR: funciona independientemente de Global.debug.
+	if event.is_action_pressed("Reiniciar") and Global.can_reset:
+		var is_transition_scene: bool = false
 
-			if is_instance_valid(get_tree().current_scene):
-				is_transition_scene = get_tree().current_scene.scene_file_path == "res://Scenes/test_dream_transition.tscn"
+		if is_instance_valid(get_tree().current_scene):
+			is_transition_scene = get_tree().current_scene.scene_file_path == "res://Scenes/test_dream_transition.tscn"
 
-			if is_transition_scene:
-				var transition: Node = get_tree().get_first_node_in_group("scene_transition")
+		if is_transition_scene:
+			var transition: Node = get_tree().get_first_node_in_group("scene_transition")
 
-				if is_instance_valid(transition) and transition.Actual_room == 1:
-					return
-
-			Points._reset_key()
-			get_tree().reload_current_scene()
-
-			if is_transition_scene:
-				await get_tree().scene_changed
-
-				var transition: Node = get_tree().get_first_node_in_group("scene_transition")
-
-				if is_instance_valid(transition):
-					transition.set_state(transition.STATE.AFTER_TRANSITION)
-
-			if Global.dificulty == "masoquista":
-				Global.muertes += 1
+			if is_instance_valid(transition) and transition.Actual_room == 1:
 				return
 
-			Points._start_timer()
+		Points._reset_key()
+		get_tree().reload_current_scene()
 
+		if is_transition_scene:
+			await get_tree().scene_changed
+
+			var transition: Node = get_tree().get_first_node_in_group("scene_transition")
+
+			if is_instance_valid(transition):
+				transition.set_state(transition.STATE.AFTER_TRANSITION)
+
+		if Global.dificulty == "masoquista":
+			Global.muertes += 1
+			return
+
+		Points._start_timer()
+
+	# FUNCIONES EXCLUSIVAS DE DEBUG.
+	if Global.debug:
 		if event.is_action_pressed("0"):
 			MusicManager.try_play_music(MusicManager.s10)
 

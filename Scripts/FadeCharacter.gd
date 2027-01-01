@@ -8,8 +8,8 @@ var fade_out: bool = false
 var velocidad: float = 5.0
 var retraso_caracter: float = 0.035
 
-# Ya no es static: cada instancia tiene sus propios tiempos.
 var tiempos_caracteres: Dictionary = {}
+var caracteres_procesados: int = 0
 
 
 func _process_custom_fx(char_fx: CharFXTransform) -> bool:
@@ -26,13 +26,18 @@ func _process_custom_fx(char_fx: CharFXTransform) -> bool:
 			1.0
 		)
 	else:
-		# Conserva el comportamiento original para MusicManager.
 		var retraso: float = float(indice) * retraso_caracter
 
 		progreso = clampf(
 			(char_fx.elapsed_time - retraso) * velocidad,
 			0.0,
 			1.0
+		)
+
+	if not fade_out and progreso > 0.0:
+		caracteres_procesados = maxi(
+			caracteres_procesados,
+			indice + 1
 		)
 
 	if fade_out:

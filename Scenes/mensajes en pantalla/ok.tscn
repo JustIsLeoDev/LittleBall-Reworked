@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cg8s8shcle0sw"]
+
+[node name="Ok" type="Control" unique_id=314819817]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1309076601]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.437
+anchor_bottom = 0.142
+offset_right = 0.32000732
+offset_bottom = -0.16000366
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=249164606]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.418
+anchor_right = 0.99600005
+anchor_bottom = 0.294
+offset_left = -0.040000916
+offset_right = -0.8800049
+offset_bottom = 0.00799942
+theme_override_constants/outline_size = 3
+bbcode_enabled = true
+text = "[color=#00ff00]OK"
+scroll_active = false
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=245425488]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.404
+anchor_bottom = 0.9850001
+offset_right = -0.12000275
+offset_bottom = 0.019996643
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Panel" unique_id=44613191]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.418
+anchor_top = 0.397
+anchor_right = 0.929
+anchor_bottom = 0.95600003
+offset_left = -0.040000916
+offset_top = 0.00399971
+offset_right = -0.11999512
+offset_bottom = -0.008003235
+theme_override_font_sizes/normal_font_size = 8
+text = "Usted acaba de ser advertido de una cosa pero increible
+gracias"
+scroll_active = false

@@ -6,6 +6,7 @@ func _ready() -> void:
 	Global.actual_level = "OG 1"
 	Global.can_pause = true
 	Global.can_reset = true
+	Global.can_quit = true
 	Global.level_text = "Littleball"
 	Global.is_in_level = true
 	if not Points.is_timer_running():

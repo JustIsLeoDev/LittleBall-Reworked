@@ -8,6 +8,7 @@ extends CharacterBody2D
 	true,  # 4 - Heavy
 	true   # 5 - Libre
 ]
+var mouse_grapple_target: Node2D = null
 @export var ID:int
 @export_category("Heavy Mechanic")
 @export var heavy_fall_multiplier: float = 2.5
@@ -42,6 +43,12 @@ enum PlayerState {
 	ORB_PREPARING,
 	SWING
 }
+@export_group("Grapple Aim Assist")
+@export_range(0.0, 90.0) var grapple_aim_angle: float = 35.0
+@export var grapple_aim_distance_weight: float = 0.25
+@export var grapple_aim_deadzone: float = 0.2
+var grapple_aim_direction: Vector2 = Vector2.RIGHT
+var grapple_aim_input: Vector2 = Vector2.ZERO
 @export_category("Orb Special Jump")
 @export var heavy_jump_velocity: float = -1800.0
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -65,7 +72,7 @@ enum TrailType {
 	LINE_2D,
 	TEXTURED_LINE
 }
-
+var grapple_aim_needs_release: bool = false
 
 var state: PlayerState = PlayerState.NORMAL
 
@@ -252,6 +259,8 @@ var grapple_active: bool = false
 @export var grapple_rope_segments: int = 12
 @onready var rope_line: Line2D = $RopeLine
 func _ready() -> void:
+	GraphManager.register_texture(sprite, "Player")
+	GraphManager.register_texture(sprite_line, "Outline")
 	rope_line.visible = false
 	apply_global_config()
 	PM.info_print("OSTIAASSSS, APARECI EN " + str(get_tree().current_scene.get_path() ))
@@ -425,14 +434,14 @@ func _process(_delta: float) -> void:
 
 	if current_grapple_target != target:
 		if is_instance_valid(current_grapple_target):
-			current_grapple_target.get_node("spritecont").visible = false
+			current_grapple_target.set_grapple_selected(false)
 
 		current_grapple_target = target
 
 		if is_instance_valid(current_grapple_target):
-			current_grapple_target.get_node("spritecont").visible = true
+			current_grapple_target.set_grapple_selected(true)
 
-	if target != null:
+	if is_instance_valid(target):
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 	else:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
@@ -451,6 +460,7 @@ func _physics_process(delta: float) -> void:
 	if cannon_launch_timer > 0.0:
 		cannon_launch_timer -= delta
 		velocity = cannon_launch_velocity
+	
 	var input_direction: float = get_control_axis()#var input_direction: float = Input.get_axis("left", "right")
 	if input_direction != 0.0:
 		last_direction = Vector2(input_direction, 0.0).normalized()
@@ -1238,7 +1248,7 @@ func process_dashing_state(time_delta: float) -> void:
 		dash_particles.emitting = false
 
 		if Max_jump > 0:
-			velocity.x = 0.0
+			#velocity.x = 0.0
 			velocity.y = JUMP_VELOCITY
 			jump_hold_time = 0.0
 			jump_holding = true
@@ -1421,8 +1431,8 @@ func can_dash_process() -> void:
 
 	can_dash = true
 func apply_global_config() -> void:
-	sprite.texture = Global.player_sprite_texture
-	outline_sprite.texture = Global.player_outline_texture
+	#sprite.texture = Global.player_sprite_texture
+	#outline_sprite.texture = Global.player_outline_texture
 	sprite_rotation = Global.player_sprite_rotation
 
 	squash_stretch_enabled = Global.player_squash_stretch_enabled
@@ -1497,20 +1507,25 @@ func process_orb_prepare_state(delta: float) -> void:
 		play_jump()
 		change_state(PlayerState.NORMAL)
 
-var grapple_margin: float = 320
+@export var grapple_margin: float = 24.0
 
 func try_grapple() -> void:
 	if not is_mechanic_enabled(3):
 		return
 
-	var best_anchor: Node2D = get_grapple_target()
-
-	if best_anchor == null:
+	if not is_instance_valid(current_grapple_target):
 		return
 
-	grapple_anchor = best_anchor.global_position
+	grapple_anchor = current_grapple_target.global_position
 	grapple_length = global_position.distance_to(grapple_anchor) + grapple_extra_length
 	grapple_active = true
+
+	if (
+		ControlManager.controlador_actual == ControlManager.controladores.XBOX
+		or ControlManager.controlador_actual == ControlManager.controladores.PS
+	):
+		grapple_aim_needs_release = true
+
 	change_state(PlayerState.SWING)
 func process_swing_state(time_delta: float) -> void:
 	if not is_mechanic_enabled(3) or not grapple_active:
@@ -1587,53 +1602,152 @@ func release_grapple() -> void:
 	grapple_active = false
 	rope_line.clear_points()
 	rope_line.visible = false
+
+	mouse_grapple_target = null
+	current_grapple_target = null
+
+	if (
+		ControlManager.controlador_actual == ControlManager.controladores.XBOX
+		or ControlManager.controlador_actual == ControlManager.controladores.PS
+	):
+		grapple_aim_needs_release = true
+
 	if state == PlayerState.SWING:
 		change_state(PlayerState.NORMAL)
 func get_grapple_target() -> Node2D:
 	if not is_mechanic_enabled(3):
 		return null
 
-	var mouse_position: Vector2 = get_global_mouse_position()
-	var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
-	var best_anchor: Node2D = null
-	var best_distance: float = grapple_margin
+	# PC: selección mediante el mouse.
+	if ControlManager.controlador_actual == ControlManager.controladores.PC:
+		var mouse_position: Vector2 = get_global_mouse_position()
 
-	for point: Node in get_tree().get_nodes_in_group("grapple_points"):
-		if not point is Node2D:
-			continue
+		var best_anchor: Node2D = null
+		var best_distance: float = INF
 
-		var anchor: Node2D = point as Node2D
-		var distance_to_mouse: float = anchor.global_position.distance_to(mouse_position)
+		var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
 
-		if distance_to_mouse > best_distance:
-			continue
-
-		if global_position.distance_to(anchor.global_position) > grapple_range:
-			continue
-
-		var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
-			global_position,
-			anchor.global_position
-		)
-		query.exclude = [get_rid()]
-		query.collide_with_areas = true
-		query.collide_with_bodies = true
-
-		var result: Dictionary = space_state.intersect_ray(query)
-
-		if not result.is_empty():
-			var hit_node: Node = result["collider"] as Node
-
-			while hit_node != null and hit_node != anchor:
-				hit_node = hit_node.get_parent()
-
-			if hit_node != anchor:
+		for point: Node in get_tree().get_nodes_in_group("grapple_points"):
+			if not point is Node2D:
 				continue
 
-		best_distance = distance_to_mouse
-		best_anchor = anchor
+			var anchor: Node2D = point as Node2D
+			var distance: float = global_position.distance_to(anchor.global_position)
 
-	return best_anchor
+			if distance > grapple_range:
+				continue
+
+			var mouse_distance: float = mouse_position.distance_to(anchor.global_position)
+
+			if mouse_distance > grapple_margin:
+				continue
+
+			if mouse_distance >= best_distance:
+				continue
+
+			var query := PhysicsRayQueryParameters2D.create(
+				global_position,
+				anchor.global_position
+			)
+
+			query.exclude = [get_rid()]
+			query.collide_with_areas = true
+			query.collide_with_bodies = true
+
+			var result: Dictionary = space_state.intersect_ray(query)
+			if not result.is_empty():
+				print("Raycast golpeó: ", result["collider"])
+			else:
+				print("Raycast libre")
+			if not result.is_empty():
+				var hit_node: Node = result["collider"] as Node
+
+				while hit_node != null and hit_node != anchor:
+					hit_node = hit_node.get_parent()
+
+				if hit_node != anchor:
+					continue
+
+			best_distance = mouse_distance
+			best_anchor = anchor
+
+		return best_anchor
+
+	# Mando: selección direccional mediante el stick derecho.
+	if ControlManager.controlador_actual == ControlManager.controladores.XBOX or ControlManager.controlador_actual == ControlManager.controladores.PS:
+		var aim_direction: Vector2 = get_grapple_aim_direction()
+		if grapple_aim_needs_release:
+			if grapple_aim_input.length() < grapple_aim_deadzone:
+				grapple_aim_needs_release = false
+
+			return null
+		if grapple_aim_input.length() < grapple_aim_deadzone:
+			if is_instance_valid(current_grapple_target):
+				return current_grapple_target
+
+			return null
+
+		var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+
+		var best_anchor: Node2D = null
+		var best_score: float = -INF
+
+		var minimum_alignment: float = cos(deg_to_rad(grapple_aim_angle))
+
+		for point: Node in get_tree().get_nodes_in_group("grapple_points"):
+			if not point is Node2D:
+				continue
+
+			var anchor: Node2D = point as Node2D
+
+			var distance: float = global_position.distance_to(anchor.global_position)
+
+			if distance > grapple_range or distance <= 0.001:
+				continue
+
+			var direction_to_anchor: Vector2 = (
+				anchor.global_position - global_position
+			).normalized()
+
+			var alignment: float = aim_direction.dot(direction_to_anchor)
+
+			if alignment < minimum_alignment:
+				continue
+
+			var query := PhysicsRayQueryParameters2D.create(
+				global_position,
+				anchor.global_position
+			)
+
+			query.exclude = [get_rid()]
+			query.collide_with_areas = true
+			query.collide_with_bodies = true
+
+			var result: Dictionary = space_state.intersect_ray(query)
+
+			if not result.is_empty():
+				var hit_node: Node = result["collider"] as Node
+
+				while hit_node != null and hit_node != anchor:
+					hit_node = hit_node.get_parent()
+
+				if hit_node != anchor:
+					continue
+
+			var distance_factor: float = distance / grapple_range
+
+			var score: float = (
+				alignment
+				- distance_factor * grapple_aim_distance_weight
+			)
+
+			if score > best_score:
+				best_score = score
+				best_anchor = anchor
+
+		return best_anchor
+
+	return null
 
 
 func _on_heavy_jump_timer_timeout() -> void:
@@ -1642,3 +1756,33 @@ func update_collision_scale() -> void:
 	collision_shape.scale = squash_visual.scale / squash_base_scale
 func get_control_axis() -> float:
 	return Input.get_axis("left", "right")
+func get_grapple_aim_direction() -> Vector2:
+	grapple_aim_input = Input.get_vector(
+		"grapple_aim_left",
+		"grapple_aim_right",
+		"grapple_aim_up",
+		"grapple_aim_down"
+	)
+
+	if grapple_aim_input.length() >= grapple_aim_deadzone:
+		grapple_aim_direction = grapple_aim_input.normalized()
+
+	return grapple_aim_direction
+func get_mouse_grapple_target() -> Node2D:
+	var mouse_position: Vector2 = get_global_mouse_position()
+	var best_target: Node2D = null
+	var best_distance: float = grapple_margin
+
+	for node: Node in get_tree().get_nodes_in_group("grapple_points"):
+		var anchor: Node2D = node as Node2D
+
+		if anchor == null:
+			continue
+
+		var distance: float = mouse_position.distance_to(anchor.global_position)
+
+		if distance <= best_distance:
+			best_distance = distance
+			best_target = anchor
+
+	return best_target

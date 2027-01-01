@@ -3,7 +3,7 @@ var reproductores_personales: Dictionary = {}
 var volumenes_personales: Dictionary = {}
 var buses_personales: Dictionary = {}
 var efectos_pitch_personales: Dictionary = {}
-
+var ultimo_scroll_linea: int = -1
 @export_group("Música personal 2D")
 @export var distancia_personal: float = 300.0
 @export var volumen_personal_db: float = 0.0
@@ -78,25 +78,64 @@ var album_actual: String = ""
 var bpm_actual: float = 120.0
 
 var ultimo_titulo: String = ""
+var ultimo_titulo_key: String = ""
 var ultimo_album_path: String = ""
 var ultimo_album_rotable: bool = true
 var ultimo_album_escala: Vector2 = Vector2.ONE
 var album_configurado: bool = false
 
-# Evita ejecutar la transición repetidamente.
 var musica_silenciada: bool = false
 
 var texto_id: int = 0
 var texto_actual: String = ""
+var texto_visible_activo: bool = false
 var album_timer_id: int = 0
 
 var transicion_album_pendiente: bool = false
 var pendiente_album_path: String = ""
 var pendiente_album_rotable: bool = true
 var pendiente_album_titulo: String = ""
+var pendiente_titulo_key: String = ""
 var pendiente_album_escala: Vector2 = Vector2.ONE
 
 const VOLUMEN_SILENCIO_DB: float = -40.0
+
+@export_group("Scroll del título")
+@export var scroll_margen: int = 2
+@export var scroll_duracion: float = 0.5
+
+var scroll_tween: Tween
+var ultima_linea_scroll: int = 0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_refrescar_idioma_musica()
+
+
+func _resolver_titulo(clave_o_texto: String) -> String:
+	var limpio: String = clave_o_texto.strip_edges()
+	if limpio.is_empty():
+		return "LittleBall"
+	var traducido: String = tr(limpio)
+	if traducido.strip_edges().is_empty():
+		return limpio
+	return traducido
+
+
+func _refrescar_idioma_musica() -> void:
+	if not ultimo_titulo_key.is_empty():
+		ultimo_titulo = _resolver_titulo(ultimo_titulo_key)
+
+	if not pendiente_titulo_key.is_empty():
+		pendiente_album_titulo = _resolver_titulo(pendiente_titulo_key)
+
+	if texto_visible_activo and not ultimo_titulo_key.is_empty():
+		var nuevo_texto: String = _resolver_titulo(ultimo_titulo_key)
+		if nuevo_texto != texto_actual:
+			texto_actual = nuevo_texto
+			RichText.text = "[fadein]" + texto_actual + "[/fadein]"
+			RichText.visible_characters = -1
 
 
 func _ready() -> void:
@@ -127,6 +166,8 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_actualizar_volumenes_personales()
+	_actualizar_scroll_texto()
+
 	if album_rotando and bpm_actual > 0.0 and bpm_referencia > 0.0:
 		var velocidad_actual: float = velocidad_rotacion * (bpm_actual / bpm_referencia)
 		Album_texture.rotation += velocidad_actual * delta
@@ -151,16 +192,21 @@ func _process(delta: float) -> void:
 	else:
 		PM.info_print("MÚSICA: Volumen restaurado.")
 
-		# Solo recuperar el álbum si todavía hay música reproduciéndose.
 		if _hay_musica_reproduciendose() and album_configurado:
 			PM.satisfactory_print("ÁLBUM: Recuperando álbum anterior.")
+
+			var titulo_actualizado: String = _resolver_titulo(ultimo_titulo_key) if not ultimo_titulo_key.is_empty() else ultimo_titulo
+			ultimo_titulo = titulo_actualizado
 
 			album_entrar(
 				ultimo_album_path,
 				ultimo_album_rotable,
-				ultimo_titulo,
-				ultimo_album_escala
+				titulo_actualizado,
+				ultimo_album_escala,
+				ultimo_titulo_key
 			)
+	if RichText.visible_ratio > 0.0:
+		_actualizar_scroll_texto()
 
 
 func _hay_musica_reproduciendose() -> bool:
@@ -245,6 +291,7 @@ func _limpiar_transicion_pendiente() -> void:
 	pendiente_album_path = ""
 	pendiente_album_rotable = true
 	pendiente_album_titulo = ""
+	pendiente_titulo_key = ""
 	pendiente_album_escala = Vector2.ONE
 
 
@@ -252,12 +299,14 @@ func _programar_transicion_album(
 	album_path: String,
 	rotable: bool,
 	song_title: String,
-	escala: Vector2
+	escala: Vector2,
+	title_key: String = ""
 ) -> void:
 	transicion_album_pendiente = true
 	pendiente_album_path = album_path
 	pendiente_album_rotable = rotable
-	pendiente_album_titulo = song_title
+	pendiente_titulo_key = title_key
+	pendiente_album_titulo = _resolver_titulo(title_key) if not title_key.is_empty() else song_title
 	pendiente_album_escala = escala
 
 
@@ -334,6 +383,7 @@ func _cargar_musica() -> void:
 	dir.list_dir_end()
 	PM.satisfactory_print("Canciones cargadas: " + str(canciones.size()))
 
+
 func get_music_path(audio: AudioStream) -> String:
 	return str(rutas_por_cancion.get(audio, ""))
 
@@ -344,7 +394,8 @@ func play_music(
 	rotable: bool = true,
 	song_title: String = "PlaceHolder",
 	bpm: float = 120.0,
-	escala: Vector2 = Vector2.ONE
+	escala: Vector2 = Vector2.ONE,
+	title_key: String = ""
 ) -> void:
 	if nueva_cancion == null:
 		PM.error_print("No se encontró la canción")
@@ -358,8 +409,10 @@ func play_music(
 
 	bpm_actual = maxf(bpm, 0.0)
 
+	var clave_resuelta: String = title_key.strip_edges()
 	var album_resuelto: String = _resolver_album_path(album_path)
-	var titulo_final: String = song_title if not song_title.strip_edges().is_empty() else "LittleBall"
+	var titulo_base: String = _resolver_titulo(clave_resuelta) if not clave_resuelta.is_empty() else song_title
+	var titulo_final: String = titulo_base if not titulo_base.strip_edges().is_empty() else "LittleBall"
 	var escala_final: Vector2 = escala if (not is_zero_approx(escala.x) and not is_zero_approx(escala.y)) else Vector2.ONE
 
 	_cancelar_timer_album()
@@ -381,7 +434,7 @@ func play_music(
 		_intercambiar_reproductores()
 
 	if necesita_bajar_antes:
-		_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final)
+		_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 		album_salir()
 
 	player_siguiente.stop()
@@ -420,12 +473,13 @@ func play_music(
 
 			if necesita_bajar_antes:
 				if album_saliendo:
-					_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final)
+					_programar_transicion_album(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 				else:
-					album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+					album_entrar(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 			elif cambiar_album or cambio_rotable_a_no_rotable or not album_en_pantalla:
-				album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+				album_entrar(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 			else:
+				ultimo_titulo_key = clave_resuelta
 				ultimo_titulo = titulo_final
 				ultimo_album_rotable = rotable
 				ultimo_album_escala = escala_final
@@ -452,10 +506,11 @@ func play_music(
 
 		if necesita_bajar_antes:
 			if not album_saliendo:
-				album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+				album_entrar(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 		elif cambiar_album or cambio_rotable_a_no_rotable or album_actual == "" or not album_en_pantalla:
-			album_entrar(album_resuelto, rotable, titulo_final, escala_final)
+			album_entrar(album_resuelto, rotable, titulo_final, escala_final, clave_resuelta)
 		else:
+			ultimo_titulo_key = clave_resuelta
 			ultimo_titulo = titulo_final
 			ultimo_album_rotable = rotable
 			ultimo_album_escala = escala_final
@@ -472,12 +527,13 @@ func try_play_music(
 	rotable: bool = true,
 	song_title: String = "PlaceHolder",
 	bpm: float = 120.0,
-	escala: Vector2 = Vector2.ONE
+	escala: Vector2 = Vector2.ONE,
+	title_key: String = ""
 ) -> void:
 	if Global.music_bypass:
 		return
 
-	play_music(nueva_cancion, album_path, rotable, song_title, bpm, escala)
+	play_music(nueva_cancion, album_path, rotable, song_title, bpm, escala, title_key)
 
 
 func try_play_music_por_ruta(ruta: String, desde_player: bool = false) -> void:
@@ -493,9 +549,8 @@ func try_play_music_por_ruta(ruta: String, desde_player: bool = false) -> void:
 			continue
 
 		if str(datos[1]) == ruta:
-			var titulo: String = str(datos[0]).strip_edges() if datos.size() >= 1 and datos[0] != null else ""
-			if titulo.is_empty():
-				titulo = "LittleBall"
+			var clave_titulo: String = str(datos[0]).strip_edges() if datos.size() >= 1 and datos[0] != null else ""
+			var titulo: String = _resolver_titulo(clave_titulo)
 
 			var album: String = ""
 			if datos.size() >= 3 and datos[2] != null:
@@ -524,7 +579,7 @@ func try_play_music_por_ruta(ruta: String, desde_player: bool = false) -> void:
 				PM.error_print("El recurso no es un AudioStream válido: " + ruta)
 				return
 
-			play_music(recurso_audio as AudioStream, album, rotable, titulo, bpm, escala)
+			play_music(recurso_audio as AudioStream, album, rotable, titulo, bpm, escala, clave_titulo)
 			return
 
 	PM.error_print("Canción no registrada en Global: " + ruta)
@@ -534,24 +589,27 @@ func album_entrar(
 	album_path: String,
 	rotable: bool,
 	song_title: String,
-	escala: Vector2 = Vector2.ONE
+	escala: Vector2 = Vector2.ONE,
+	title_key: String = ""
 ) -> void:
 
 	_cancelar_timer_album()
 	_limpiar_transicion_pendiente()
 
+	var clave_resuelta: String = title_key.strip_edges() if not title_key.strip_edges().is_empty() else ultimo_titulo_key
 	var album_resuelto: String = _resolver_album_path(album_path)
-	var titulo_final: String = song_title if not song_title.strip_edges().is_empty() else "LittleBall"
+	var titulo_base: String = _resolver_titulo(clave_resuelta) if not clave_resuelta.is_empty() else song_title
+	var titulo_final: String = titulo_base if not titulo_base.strip_edges().is_empty() else "LittleBall"
 
 	ultimo_album_path = album_resuelto
 	ultimo_album_rotable = rotable
+	ultimo_titulo_key = clave_resuelta
 	ultimo_titulo = titulo_final
 	ultimo_album_escala = escala
 	album_configurado = true
 
 	album_actual = album_resuelto
 	_aplicar_escala_album(escala)
-
 
 	if PauseMenu.is_music_muted():
 		album_saliendo = false
@@ -648,7 +706,6 @@ func album_salir() -> void:
 		tiempo_frenazo
 	).set_trans(Tween.TRANS_LINEAR)
 
-
 	var rotacion_impulso: float = (
 		rotacion_inicial
 		+ sentido_giro * deg_to_rad(angulo_impulso)
@@ -665,14 +722,12 @@ func album_salir() -> void:
 		tiempo_impulso
 	).set_trans(Tween.TRANS_LINEAR)
 
-
 	album_tween.tween_property(
 		Album_texture,
 		"rotation",
 		0.0,
 		tiempo_regreso
 	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-
 
 	album_tween.tween_method(
 		Callable(self, "_animar_estabilizacion").bind(
@@ -705,9 +760,10 @@ func album_salir() -> void:
 			var next_path: String = pendiente_album_path
 			var next_rotable: bool = pendiente_album_rotable
 			var next_titulo: String = pendiente_album_titulo
+			var next_key: String = pendiente_titulo_key
 			var next_escala: Vector2 = pendiente_album_escala
 			_limpiar_transicion_pendiente()
-			album_entrar(next_path, next_rotable, next_titulo, next_escala)
+			album_entrar(next_path, next_rotable, next_titulo, next_escala, next_key)
 	)
 
 
@@ -774,6 +830,7 @@ func _animar_estabilizacion(
 func _ocultar_texto() -> void:
 	PM.satisfactory_print("TEXTO: Iniciando desaparición del título: " + texto_actual)
 
+	texto_visible_activo = false
 	texto_id += 1
 	var id_actual: int = texto_id
 
@@ -805,6 +862,14 @@ func _ocultar_texto() -> void:
 
 
 func _mostrar_texto(titulo: String) -> void:
+	ultima_linea_scroll = 0
+
+	if scroll_tween and scroll_tween.is_running():
+		scroll_tween.kill()
+
+	RichText.get_v_scroll_bar().value = 0.0
+	efecto_aparecer.caracteres_procesados = 0
+	RichText.scroll_to_line(0)
 	texto_id += 1
 	var id_actual: int = texto_id
 
@@ -812,6 +877,7 @@ func _mostrar_texto(titulo: String) -> void:
 		texto_tween.kill()
 
 	texto_actual = titulo
+	texto_visible_activo = true
 
 	RichText.text = "[fadein]" + titulo + "[/fadein]"
 	RichText.visible_characters = -1
@@ -930,6 +996,8 @@ func _debug_reproductor(player: AudioStreamPlayer) -> void:
 		+ " | Posición: " + str(snappedf(posicion, 0.01))
 		+ " / " + str(duracion)
 	)
+
+
 func play_personal_music(
 	nueva_cancion: AudioStream,
 	radio: Node2D,
@@ -958,7 +1026,6 @@ func play_personal_music(
 		reproductor = AudioStreamPlayer2D.new()
 		reproductor.name = "PersonalMusicPlayer"
 
-		# Cada radio obtiene un bus y un Pitch Shifter exclusivos.
 		var bus_personal: String = _crear_bus_personal(radio)
 		if bus_personal.is_empty():
 			PM.error_print("MÚSICA PERSONAL: No se pudo crear el bus de la radio.")
@@ -995,6 +1062,8 @@ func play_personal_music(
 		"MÚSICA PERSONAL: Reproduciendo "
 		+ nueva_cancion.resource_path
 	)
+
+
 func play_personal_music_por_ruta(
 	ruta: String,
 	radio: Node2D,
@@ -1062,6 +1131,8 @@ func _actualizar_volumenes_personales() -> void:
 		reproductor.volume_db = (
 			VOLUMEN_SILENCIO_DB if silenciada else volumen
 		)
+
+
 func _crear_bus_personal(radio: Node2D) -> String:
 	if AudioServer.get_bus_index("Music") == -1:
 		PM.error_print("MÚSICA PERSONAL: No existe el bus 'Music'.")
@@ -1117,3 +1188,36 @@ func set_personal_pitch(
 	if not is_instance_valid(efecto):
 		return
 	efecto.pitch_scale = clampf(nuevo_pitch, 0.5, 2.0)
+
+
+func _actualizar_scroll_texto() -> void:
+	var caracteres: int = efecto_aparecer.caracteres_procesados
+	if caracteres <= 0:
+		return
+
+	var linea: int = RichText.get_character_line(caracteres - 1)
+	var lineas_visibles: int = maxi(RichText.get_visible_line_count(), 1)
+
+	var limite: int = ultima_linea_scroll + lineas_visibles - scroll_margen
+
+	if linea < limite:
+		return
+
+	var barra: VScrollBar = RichText.get_v_scroll_bar()
+	barra.modulate.a = 0.0
+	barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var linea_objetivo: int = linea - scroll_margen
+	var destino: float = RichText.get_line_offset(linea_objetivo)
+
+	if scroll_tween and scroll_tween.is_running():
+		scroll_tween.kill()
+
+	scroll_tween = create_tween()
+	scroll_tween.tween_property(
+		barra,
+		"value",
+		destino,
+		scroll_duracion
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	ultima_linea_scroll = linea_objetivo

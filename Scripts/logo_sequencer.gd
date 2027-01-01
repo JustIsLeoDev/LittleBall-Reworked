@@ -19,8 +19,8 @@ var intro_finished: bool = false
 
 
 func _ready() -> void:
-	Global.can_pause = false
-	Global.can_reset = false
+	Global.can_pause = true
+	Global.can_quit = false
 	assert(texture_rect != null, "¡Falta el nodo TextureRect hijo!")
 
 	texture_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

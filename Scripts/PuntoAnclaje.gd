@@ -1,12 +1,13 @@
 extends Area2D
-@onready var spritecont : Sprite2D = $Sprite2D2
 
-# Called when the node enters the scene tree for the first time.
+@onready var spritecont: Sprite2D = $spritecont
+
 func _ready() -> void:
 	add_to_group("grapple_points")
-	pass # Replace with function body.
+	spritecont.visible = false
+	print("Anclaje listo: ", name)
+	print("Sprite encontrado: ", spritecont)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func set_grapple_selected(selected: bool) -> void:
+	spritecont.visible = selected
+	print("Resaltado ", name, ": ", selected)

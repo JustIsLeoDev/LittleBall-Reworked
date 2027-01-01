@@ -50,7 +50,8 @@ func _ready() -> void:
 	PM.info_print("Referencias comprobadas correctamente")
 
 	_apply_state()
-	Global.can_pause = false
+	Global.can_pause = true
+	Global.can_quit = false
 
 func _apply_state() -> void:
 	match state:

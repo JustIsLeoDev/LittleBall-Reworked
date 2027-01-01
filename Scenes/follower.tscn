@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://ui3bc44v848u"]
-
-[ext_resource type="Script" uid="uid://brpaum7dwd0bw" path="res://Scripts/follower.gd" id="1_chady"]
-
-[node name="Follower" type="Node2D" unique_id=935217055]
-script = ExtResource("1_chady")

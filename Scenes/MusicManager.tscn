@@ -11,6 +11,10 @@ default_font = ExtResource("3_4y3dx")
 process_mode = 3
 script = ExtResource("1_iysw5")
 album_default_path = "res://Sprites/littleball2 - copia.png"
+texto_velocidad = 15.0
+texto_retraso = 0.02
+scroll_margen = 7
+scroll_duracion = 1.5
 
 [node name="Player 1" type="AudioStreamPlayer" parent="." unique_id=721592772]
 
@@ -46,13 +50,14 @@ expand_mode = 1
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Control" unique_id=1067943439]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.286
-anchor_top = 0.836
-anchor_right = 0.758
-anchor_bottom = 0.836
-offset_top = -0.27999878
-offset_right = 40.0
-offset_bottom = 77.72
+anchor_left = 0.058000002
+anchor_top = 0.104
+anchor_right = 0.83800006
+anchor_bottom = 0.87900007
+offset_left = -0.12000275
+offset_top = 0.07999802
+offset_right = -0.2401123
+offset_bottom = 0.079956055
 mouse_filter = 2
 theme = SubResource("Theme_6b4sy")
 theme_override_colors/default_color = Color(1, 1, 1, 1)
@@ -60,11 +65,9 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 bbcode_enabled = true
 text = "PlaceHolder"
-scroll_active = false
-scroll_following = true
-scroll_following_visible_characters = true
 tab_size = 8
 horizontal_alignment = 2
+vertical_alignment = 2
 visible_characters_behavior = 4
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=1378424075]

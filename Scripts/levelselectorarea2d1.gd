@@ -3,7 +3,8 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Global.can_pause = false
+	Global.can_pause = true
+	Global.can_quit = false
 	pass # Replace with function body.
 
 

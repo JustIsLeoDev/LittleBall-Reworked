@@ -18,7 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 		player1.jump_locked = true
 		$StaticBody2D/CollisionShape2D.disabled = false
 		$StaticBody2D/CollisionShape2D2.disabled = false
-		$StaticBody2D/CollisionShape2D3.disabled = true
+		#$StaticBody2D/CollisionShape2D3.disabled = true
 		$StaticBody2D/CollisionShape2D3.queue_free()
 		Global.dificulty = "masoquista"
 		if camera:
